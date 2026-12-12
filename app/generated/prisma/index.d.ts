@@ -983,7 +983,7 @@ export namespace Prisma {
     phone: string | null
     slug: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    blastedAt: Date | null
   }
 
   export type GuestMaxAggregateOutputType = {
@@ -992,7 +992,7 @@ export namespace Prisma {
     phone: string | null
     slug: string | null
     createdAt: Date | null
-    updatedAt: Date | null
+    blastedAt: Date | null
   }
 
   export type GuestCountAggregateOutputType = {
@@ -1001,7 +1001,7 @@ export namespace Prisma {
     phone: number
     slug: number
     createdAt: number
-    updatedAt: number
+    blastedAt: number
     _all: number
   }
 
@@ -1020,7 +1020,7 @@ export namespace Prisma {
     phone?: true
     slug?: true
     createdAt?: true
-    updatedAt?: true
+    blastedAt?: true
   }
 
   export type GuestMaxAggregateInputType = {
@@ -1029,7 +1029,7 @@ export namespace Prisma {
     phone?: true
     slug?: true
     createdAt?: true
-    updatedAt?: true
+    blastedAt?: true
   }
 
   export type GuestCountAggregateInputType = {
@@ -1038,7 +1038,7 @@ export namespace Prisma {
     phone?: true
     slug?: true
     createdAt?: true
-    updatedAt?: true
+    blastedAt?: true
     _all?: true
   }
 
@@ -1134,7 +1134,7 @@ export namespace Prisma {
     phone: string
     slug: string
     createdAt: Date
-    updatedAt: Date
+    blastedAt: Date | null
     _count: GuestCountAggregateOutputType | null
     _avg: GuestAvgAggregateOutputType | null
     _sum: GuestSumAggregateOutputType | null
@@ -1162,7 +1162,7 @@ export namespace Prisma {
     phone?: boolean
     slug?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    blastedAt?: boolean
   }, ExtArgs["result"]["guest"]>
 
   export type GuestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1171,7 +1171,7 @@ export namespace Prisma {
     phone?: boolean
     slug?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    blastedAt?: boolean
   }, ExtArgs["result"]["guest"]>
 
   export type GuestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1180,7 +1180,7 @@ export namespace Prisma {
     phone?: boolean
     slug?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    blastedAt?: boolean
   }, ExtArgs["result"]["guest"]>
 
   export type GuestSelectScalar = {
@@ -1189,10 +1189,10 @@ export namespace Prisma {
     phone?: boolean
     slug?: boolean
     createdAt?: boolean
-    updatedAt?: boolean
+    blastedAt?: boolean
   }
 
-  export type GuestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phone" | "slug" | "createdAt" | "updatedAt", ExtArgs["result"]["guest"]>
+  export type GuestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "phone" | "slug" | "createdAt" | "blastedAt", ExtArgs["result"]["guest"]>
 
   export type $GuestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Guest"
@@ -1203,7 +1203,7 @@ export namespace Prisma {
       phone: string
       slug: string
       createdAt: Date
-      updatedAt: Date
+      blastedAt: Date | null
     }, ExtArgs["result"]["guest"]>
     composites: {}
   }
@@ -1632,7 +1632,7 @@ export namespace Prisma {
     readonly phone: FieldRef<"Guest", 'String'>
     readonly slug: FieldRef<"Guest", 'String'>
     readonly createdAt: FieldRef<"Guest", 'DateTime'>
-    readonly updatedAt: FieldRef<"Guest", 'DateTime'>
+    readonly blastedAt: FieldRef<"Guest", 'DateTime'>
   }
     
 
@@ -3058,7 +3058,7 @@ export namespace Prisma {
     phone: 'phone',
     slug: 'slug',
     createdAt: 'createdAt',
-    updatedAt: 'updatedAt'
+    blastedAt: 'blastedAt'
   };
 
   export type GuestScalarFieldEnum = (typeof GuestScalarFieldEnum)[keyof typeof GuestScalarFieldEnum]
@@ -3089,6 +3089,14 @@ export namespace Prisma {
   };
 
   export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+  export const NullsOrder: {
+    first: 'first',
+    last: 'last'
+  };
+
+  export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
   /**
@@ -3164,7 +3172,7 @@ export namespace Prisma {
     phone?: StringFilter<"Guest"> | string
     slug?: StringFilter<"Guest"> | string
     createdAt?: DateTimeFilter<"Guest"> | Date | string
-    updatedAt?: DateTimeFilter<"Guest"> | Date | string
+    blastedAt?: DateTimeNullableFilter<"Guest"> | Date | string | null
   }
 
   export type GuestOrderByWithRelationInput = {
@@ -3173,7 +3181,7 @@ export namespace Prisma {
     phone?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    blastedAt?: SortOrderInput | SortOrder
   }
 
   export type GuestWhereUniqueInput = Prisma.AtLeast<{
@@ -3185,7 +3193,7 @@ export namespace Prisma {
     name?: StringFilter<"Guest"> | string
     phone?: StringFilter<"Guest"> | string
     createdAt?: DateTimeFilter<"Guest"> | Date | string
-    updatedAt?: DateTimeFilter<"Guest"> | Date | string
+    blastedAt?: DateTimeNullableFilter<"Guest"> | Date | string | null
   }, "id" | "slug">
 
   export type GuestOrderByWithAggregationInput = {
@@ -3194,7 +3202,7 @@ export namespace Prisma {
     phone?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    blastedAt?: SortOrderInput | SortOrder
     _count?: GuestCountOrderByAggregateInput
     _avg?: GuestAvgOrderByAggregateInput
     _max?: GuestMaxOrderByAggregateInput
@@ -3211,7 +3219,7 @@ export namespace Prisma {
     phone?: StringWithAggregatesFilter<"Guest"> | string
     slug?: StringWithAggregatesFilter<"Guest"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Guest"> | Date | string
-    updatedAt?: DateTimeWithAggregatesFilter<"Guest"> | Date | string
+    blastedAt?: DateTimeNullableWithAggregatesFilter<"Guest"> | Date | string | null
   }
 
   export type WishWhereInput = {
@@ -3273,7 +3281,7 @@ export namespace Prisma {
     phone: string
     slug: string
     createdAt?: Date | string
-    updatedAt?: Date | string
+    blastedAt?: Date | string | null
   }
 
   export type GuestUncheckedCreateInput = {
@@ -3282,7 +3290,7 @@ export namespace Prisma {
     phone: string
     slug: string
     createdAt?: Date | string
-    updatedAt?: Date | string
+    blastedAt?: Date | string | null
   }
 
   export type GuestUpdateInput = {
@@ -3290,7 +3298,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    blastedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type GuestUncheckedUpdateInput = {
@@ -3299,7 +3307,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    blastedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type GuestCreateManyInput = {
@@ -3308,7 +3316,7 @@ export namespace Prisma {
     phone: string
     slug: string
     createdAt?: Date | string
-    updatedAt?: Date | string
+    blastedAt?: Date | string | null
   }
 
   export type GuestUpdateManyMutationInput = {
@@ -3316,7 +3324,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    blastedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type GuestUncheckedUpdateManyInput = {
@@ -3325,7 +3333,7 @@ export namespace Prisma {
     phone?: StringFieldUpdateOperationsInput | string
     slug?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
-    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    blastedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type WishCreateInput = {
@@ -3418,13 +3426,29 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type GuestCountOrderByAggregateInput = {
     id?: SortOrder
     name?: SortOrder
     phone?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    blastedAt?: SortOrder
   }
 
   export type GuestAvgOrderByAggregateInput = {
@@ -3437,7 +3461,7 @@ export namespace Prisma {
     phone?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    blastedAt?: SortOrder
   }
 
   export type GuestMinOrderByAggregateInput = {
@@ -3446,7 +3470,7 @@ export namespace Prisma {
     phone?: SortOrder
     slug?: SortOrder
     createdAt?: SortOrder
-    updatedAt?: SortOrder
+    blastedAt?: SortOrder
   }
 
   export type GuestSumOrderByAggregateInput = {
@@ -3501,6 +3525,20 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type WishCountOrderByAggregateInput = {
     id?: SortOrder
     senderName?: SortOrder
@@ -3539,6 +3577,10 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -3583,6 +3625,17 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -3641,6 +3694,31 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
 

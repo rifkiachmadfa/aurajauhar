@@ -35,7 +35,7 @@ interface Milestone {
 const groom: Person = {
   name: "Jauhar",
   fullName: "M. Jauhar Ismeth A",
-  photo: "/ABY01510.jpg.jpeg", // TODO: ganti dengan foto Jauhar
+  photo: "/AURAJAUHAR-71.jpg.jpeg", // TODO: ganti dengan foto Jauhar
   mother: "Eti Rosmawati Noor",
   birthOrder: "Anak ke-4 dari 4 bersaudara",
   instagram: "",
@@ -44,7 +44,7 @@ const groom: Person = {
 const bride: Person = {
   name: "Aura",
   fullName: "Aura Septiara Putri",
-  photo: "/ABY01518.jpg.jpeg", // TODO: ganti dengan foto Aura
+  photo: "/AURAJAUHAR-43.jpg.jpeg", // TODO: ganti dengan foto Aura
   father: "Fatahillah Zulkarnaen",
   mother: "Sri Maryati",
   birthOrder: "Anak ke-2 dari 3 bersaudara",
@@ -53,6 +53,7 @@ const bride: Person = {
 
 // ── Acara utama ──
 const pengajian: EventDetail = {
+  image: "/AURAJAUHAR-18.jpg.jpeg",
   name: "Pengajian Pra Nikah",
   day: "Sabtu",
   date: "02 Januari 2027",

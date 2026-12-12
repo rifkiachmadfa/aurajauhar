@@ -357,7 +357,7 @@ export default function EventSection({ data }: Props) {
           {/* ── Event Cards ── */}
           <div className="flex flex-col gap-10">
             <EventCard event={data.pengajian} onOpenMaps={openMaps} />
-            <EventCard event={data.resepsi} />
+            {/* <EventCard event={data.resepsi} /> */}
           </div>
 
           {/* ── Divider ── */}

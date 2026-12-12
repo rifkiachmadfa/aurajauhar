@@ -126,7 +126,7 @@ exports.Prisma.GuestScalarFieldEnum = {
   phone: 'phone',
   slug: 'slug',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  blastedAt: 'blastedAt'
 };
 
 exports.Prisma.WishScalarFieldEnum = {
@@ -145,6 +145,11 @@ exports.Prisma.SortOrder = {
 exports.Prisma.QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
 };
 
 

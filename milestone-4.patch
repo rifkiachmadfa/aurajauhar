@@ -1,0 +1,932 @@
+diff --git a/app/Components/CountDownSection.tsx b/app/Components/CountDownSection.tsx
+index 4e304e7..a865a82 100644
+--- a/app/Components/CountDownSection.tsx
++++ b/app/Components/CountDownSection.tsx
+@@ -16,8 +16,10 @@ interface TimeLeft {
+ }
+ 
+ function calcTimeLeft(target: string): TimeLeft {
++  // `target` harus ISO 8601 dengan offset zona waktu (mis. "+07:00") supaya
++  // hasilnya sama di semua perangkat. Tanggal tak valid → 00:00:00:00.
+   const diff = new Date(target).getTime() - Date.now();
+-  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
++  if (Number.isNaN(diff) || diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+   return {
+     days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+     hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+diff --git a/app/Components/CoupleSection.tsx b/app/Components/CoupleSection.tsx
+index 3e3a8cf..5884d10 100644
+--- a/app/Components/CoupleSection.tsx
++++ b/app/Components/CoupleSection.tsx
+@@ -21,6 +21,8 @@ interface Person {
+   father: string;
+   mother: string;
+   photo: string;
++  // Urutan anak, mis. "Putri kedua dari". Kalau kosong, dipakai teks bawaan.
++  childLabel?: string;
+   instagram?: string; // handle without "@", optional
+ }
+ 
+@@ -166,7 +168,9 @@ const PersonCard = ({
+             className="text-sm"
+             style={{ color: "var(--foreground, #1a1a1a)", opacity: 0.75 }}
+           >
+-            {father} &amp; {mother}
++            {/* Nama orang tua yang belum diketahui tidak ditampilkan —
++                tanpa "&" yatim di depan/belakang. */}
++            {[father, mother].filter(Boolean).join(" & ")}
+           </p>
+         </motion.div>
+ 
+@@ -257,7 +261,7 @@ export default function CoupleSection({ data }: Props) {
+           instagram={data.bride.instagram}
+           role="bride"
+           roleLabel="Bride"
+-          childLabel="Putri pertama dari"
++          childLabel={data.bride.childLabel ?? "Putri pertama dari"}
+         />
+       </div>
+ 
+@@ -292,7 +296,7 @@ export default function CoupleSection({ data }: Props) {
+           instagram={data.groom.instagram}
+           role="groom"
+           roleLabel="Groom"
+-          childLabel="Putra pertama dari"
++          childLabel={data.groom.childLabel ?? "Putra pertama dari"}
+         />
+       </div>
+     </section>
+diff --git a/app/Components/EnvelopeOpener.tsx b/app/Components/EnvelopeOpener.tsx
+index bcf306c..84d20da 100644
+--- a/app/Components/EnvelopeOpener.tsx
++++ b/app/Components/EnvelopeOpener.tsx
+@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
+ interface Props {
+   guestName: string;
+   onOpen: () => void;
++  // Inisial pasangan di stempel amplop, mis. "A&J". Diisi dari weddingData.
++  initials?: string;
+ }
+ 
+ interface Particle {
+@@ -17,7 +19,7 @@ interface Particle {
+   rotation: number;
+ }
+ 
+-export default function EnvelopeOpener({ guestName, onOpen }: Props) {
++export default function EnvelopeOpener({ guestName, onOpen, initials = "" }: Props) {
+   const [phase, setPhase] = useState<"idle" | "breaking" | "opening" | "rising" | "done">("idle");
+   const [particles, setParticles] = useState<Particle[]>([]);
+   const containerRef = useRef<HTMLDivElement>(null);
+@@ -455,7 +457,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
+                 }`}
+               >
+                 <div className="stamp">
+-                  <span className="stamp-inner">R&amp;A</span>
++                  <span className="stamp-inner">{initials}</span>
+                 </div>
+               </div>
+             </div>
+diff --git a/app/Components/EventSection.tsx b/app/Components/EventSection.tsx
+index f9f9c65..8c4f5ed 100644
+--- a/app/Components/EventSection.tsx
++++ b/app/Components/EventSection.tsx
+@@ -3,13 +3,22 @@
+ import Image from "next/image";
+ import { motion, type Variants } from "framer-motion";
+ import { Clock, MapPin, ExternalLink, Users } from "lucide-react";
++import { formatEventLocation } from "@/lib/eventFormat";
+ 
+ interface EventDetail {
++  // Judul acara untuk sidebar vertikal kartu. Kalau kosong, dipakai label
++  // bawaan dari EventSection.
++  label?: string;
+   day: string;
+   date: string;
+-  time: string;
+-  venue: string;
+-  address: string;
++  // Tanggal Hijriah (opsional), mis. "24 Rajab 1448 H".
++  hijri?: string;
++  // Waktu & lokasi opsional — acara yang detailnya belum diumumkan (mis.
++  // resepsi) menampilkan keterangan "akan diinformasikan", bukan data
++  // karangan.
++  time?: string;
++  venue?: string;
++  address?: string;
+   // Foto di bagian atas kartu — path ke public/ (mis. "/karosel/akad.jpg").
+   // Kalau tidak diisi, fallback ke foto pasangan default.
+   image?: string;
+@@ -19,7 +28,10 @@ interface Props {
+   data: {
+     akad: EventDetail;
+     resepsi: EventDetail;
+-    googleMapsEmbed: string;
++    // URL embed resmi (google.com/maps/embed?pb=...). Boleh kosong: link
++    // pendek maps.app.goo.gl tidak bisa di-embed, jadi hanya dipakai sebagai
++    // tujuan tombol pembuka Maps.
++    googleMapsEmbed?: string;
+     googleMapsUrl: string;
+   };
+ }
+@@ -65,9 +77,12 @@ function EventCard({
+ }: {
+   label: string;
+   event: EventDetail;
+-  onOpenMaps: () => void;
++  onOpenMaps?: () => void;
+ }) {
+   const { day, rest } = splitDate(event.date);
++  const title = event.label || label;
++  const location = formatEventLocation(event);
++  const hasDetails = Boolean(event.time || location);
+ 
+   return (
+     <motion.div variants={fadeUp} className="event-card">
+@@ -75,7 +90,7 @@ function EventCard({
+       <div className="event-photo">
+         <Image
+           src={event.image || "/1.jpeg"}
+-          alt={label}
++          alt={title}
+           fill
+           className="object-cover"
+           sizes="(min-width: 640px) 420px, 100vw"
+@@ -85,7 +100,7 @@ function EventCard({
+       {/* ── Body: sidebar label vertikal + detail acara ── */}
+       <div className="event-body">
+         <div className="event-side">
+-          <span>{label}</span>
++          <span>{title}</span>
+         </div>
+ 
+         <div className="event-main">
+@@ -95,28 +110,53 @@ function EventCard({
+             <span className="event-day-text">
+               {event.day},<br />
+               {rest}
++              {event.hijri && (
++                <>
++                  <br />
++                  <span className="event-hijri">{event.hijri}</span>
++                </>
++              )}
+             </span>
+           </div>
+           <div className="event-date-underline" />
+ 
+-          {/* Waktu */}
+-          <div className="event-detail-row">
+-            <Clock size={15} style={{ color: "var(--invitation-muted, #98988f)", flexShrink: 0, marginTop: 2 }} />
+-            <p className="event-time">{event.time}</p>
+-          </div>
+-
+-          {/* Lokasi */}
+-          <p className="event-label">Lokasi Acara</p>
+-          <p className="event-address">
+-            Bertempat di<br />
+-            {event.venue}, {event.address}
+-          </p>
+-
+-          {/* Tombol Google Maps */}
+-          <button className="event-maps-btn" onClick={onOpenMaps}>
+-            <Users size={14} />
+-            Google Maps
+-          </button>
++          {event.time && (
++            <div className="event-detail-row">
++              <Clock size={15} style={{ color: "var(--invitation-muted, #98988f)", flexShrink: 0, marginTop: 2 }} />
++              <p className="event-time">{event.time}</p>
++            </div>
++          )}
++
++          {location && (
++            <>
++              <p className="event-label">Lokasi Acara</p>
++              <p className="event-address">
++                {event.venue ? (
++                  <>
++                    Bertempat di<br />
++                    {location}
++                  </>
++                ) : (
++                  location
++                )}
++              </p>
++            </>
++          )}
++
++          {/* Detail belum diumumkan — jangan mengarang jam/lokasi. */}
++          {!hasDetails && (
++            <p className="event-address event-pending">
++              Waktu dan lokasi akan diinformasikan kemudian.
++            </p>
++          )}
++
++          {/* Tombol Google Maps — hanya untuk acara yang punya lokasi */}
++          {location && onOpenMaps && (
++            <button className="event-maps-btn" onClick={onOpenMaps}>
++              <Users size={14} />
++              Google Maps
++            </button>
++          )}
+         </div>
+       </div>
+     </motion.div>
+@@ -126,7 +166,9 @@ function EventCard({
+ // ── Main Section ──────────────────────────────────────────────────
+ 
+ export default function EventSection({ data }: Props) {
+-  const openMaps = () => window.open(data.googleMapsUrl, "_blank");
++  const openMaps = () =>
++    window.open(data.googleMapsUrl, "_blank", "noopener,noreferrer");
++  const mainLocation = formatEventLocation(data.akad);
+ 
+   return (
+     <>
+@@ -222,6 +264,11 @@ export default function EventSection({ data }: Props) {
+           color: var(--foreground, #1a1a1a);
+           margin-bottom: 8px;
+         }
++        .event-hijri {
++          font-size: 11px;
++          letter-spacing: 0.04em;
++          opacity: 0.85;
++        }
+         .event-address {
+           font-family: var(--font-display, serif);
+           font-style: italic;
+@@ -231,6 +278,8 @@ export default function EventSection({ data }: Props) {
+           margin-bottom: 22px;
+         }
+ 
++        .event-pending { margin-bottom: 0; }
++
+         .event-maps-btn {
+           display: inline-flex;
+           align-items: center;
+@@ -259,6 +308,39 @@ export default function EventSection({ data }: Props) {
+           border: 1px solid rgba(0,0,0,0.05);
+           background: #fff;
+         }
++        /* Panel pengganti iframe — tinggi sama (280px) supaya komposisi
++           frame peta tidak berubah. Seluruh panel membuka Google Maps. */
++        .map-placeholder {
++          display: flex;
++          flex-direction: column;
++          align-items: center;
++          justify-content: center;
++          gap: 10px;
++          width: 100%;
++          height: 280px;
++          padding: 24px;
++          border: 0;
++          text-align: center;
++          cursor: pointer;
++          background:
++            linear-gradient(135deg, var(--invitation-gold-soft, #e2e2de), var(--invitation-bg, #f2f2f0));
++          color: var(--foreground, #1a1a1a);
++          font-family: var(--font-body, sans-serif);
++        }
++        .map-placeholder:hover .map-placeholder-pin { transform: translateY(-2px); }
++        .map-placeholder-pin { transition: transform 0.2s ease; }
++        .map-placeholder-title {
++          font-family: var(--font-display, serif);
++          font-style: italic;
++          font-size: 1.35rem;
++          line-height: 1.2;
++        }
++        .map-placeholder-address {
++          max-width: 300px;
++          font-size: 12px;
++          line-height: 1.55;
++          color: var(--invitation-muted, #98988f);
++        }
+         .map-footer {
+           background: #fff;
+           border-top: 1px solid rgba(0,0,0,0.06);
+@@ -337,12 +419,12 @@ export default function EventSection({ data }: Props) {
+             </div>
+           </motion.div>
+ 
+-          {/* ── Event Cards — akad & resepsi sekarang di hari yang
+-              sama sebagai dua sesi berurutan, jadi label kartu memakai
+-              penanda "Sesi 1" / "Sesi 2" supaya jelas urutannya. ── */}
++          {/* ── Event Cards — judul kartu diambil dari event.label di
++              weddingData (Pengajian Pra Nikah, Resepsi). Tombol Maps
++              hanya di acara yang lokasinya sudah diketahui. ── */}
+           <div className="flex flex-col gap-10">
+-            <EventCard label="Akad (Sesi 1)" event={data.akad} onOpenMaps={openMaps} />
+-            <EventCard label="Resepsi (Sesi 2)" event={data.resepsi} onOpenMaps={openMaps} />
++            <EventCard label="Acara Utama" event={data.akad} onOpenMaps={openMaps} />
++            <EventCard label="Resepsi" event={data.resepsi} />
+           </div>
+ 
+           {/* ── Divider ── */}
+@@ -352,15 +434,36 @@ export default function EventSection({ data }: Props) {
+ 
+           {/* ── Map ── */}
+           <motion.div variants={fadeUp} className="map-frame">
+-            <iframe
+-              src={data.googleMapsEmbed}
+-              width="100%"
+-              height="280"
+-              style={{ border: 0, display: "block" }}
+-              allowFullScreen
+-              loading="lazy"
+-              referrerPolicy="no-referrer-when-downgrade"
+-            />
++            {data.googleMapsEmbed ? (
++              <iframe
++                src={data.googleMapsEmbed}
++                title={`Peta lokasi ${data.akad.label ?? "acara"}`}
++                width="100%"
++                height="280"
++                style={{ border: 0, display: "block" }}
++                allowFullScreen
++                loading="lazy"
++                referrerPolicy="no-referrer-when-downgrade"
++              />
++            ) : (
++              <button
++                type="button"
++                className="map-placeholder"
++                onClick={openMaps}
++                aria-label="Buka lokasi di Google Maps"
++              >
++                <MapPin
++                  size={30}
++                  strokeWidth={1.5}
++                  className="map-placeholder-pin"
++                  style={{ color: "var(--invitation-forest, #868a8a)" }}
++                />
++                <span className="map-placeholder-title">Lihat Lokasi</span>
++                {mainLocation && (
++                  <span className="map-placeholder-address">{mainLocation}</span>
++                )}
++              </button>
++            )}
+             <div className="map-footer">
+               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                 <MapPin size={14} style={{ color: "var(--invitation-muted, #98988f)", flexShrink: 0 }} />
+@@ -370,7 +473,7 @@ export default function EventSection({ data }: Props) {
+                   fontFamily: "var(--font-body, sans-serif)",
+                   lineHeight: 1.4,
+                 }}>
+-                  {data.akad.venue}
++                  {data.akad.venue || data.akad.label || "Lokasi acara"}
+                 </p>
+               </div>
+               <button className="map-footer-btn" onClick={openMaps}>
+diff --git a/app/Components/MusicPlayer.tsx b/app/Components/MusicPlayer.tsx
+index 206846b..4b06c24 100644
+--- a/app/Components/MusicPlayer.tsx
++++ b/app/Components/MusicPlayer.tsx
+@@ -8,7 +8,9 @@ export interface MusicPlayerHandle {
+ }
+ 
+ interface Props {
+-  src: string;
++  // Kosong/undefined = belum ada aset musik. Player tetap siap dipakai,
++  // tapi tidak merender <audio> maupun tombolnya, dan play() tidak berbuat apa-apa.
++  src?: string;
+ }
+ 
+ const MusicPlayer = forwardRef<MusicPlayerHandle, Props>(({ src }, ref) => {
+@@ -94,7 +96,7 @@ const MusicPlayer = forwardRef<MusicPlayerHandle, Props>(({ src }, ref) => {
+         }
+       `}</style>
+ 
+-      <audio ref={audioRef} src={src} preload="auto" />
++      {src && <audio ref={audioRef} src={src} preload="auto" loop />}
+ 
+       {hasStarted && (
+         <button
+diff --git a/app/Components/QuotesSection.tsx b/app/Components/QuotesSection.tsx
+index b78f87c..75086a6 100644
+--- a/app/Components/QuotesSection.tsx
++++ b/app/Components/QuotesSection.tsx
+@@ -4,11 +4,27 @@ import { useEffect, useRef, useState } from "react";
+ import Image from "next/image";
+ import { motion } from "framer-motion";
+ 
++// ── QS. Ibrahim: 7 ──
+ const ARABIC =
+-  "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً";
++  "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ";
+ 
+ const INDONESIAN =
+-  "\u201cDan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.\u201d";
++  "\u201cSesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu. Tetapi jika kamu mengingkari (nikmat-Ku), maka pasti azab-Ku sangat berat.\u201d";
++
++const QUOTE_SOURCE = "QS. Ibrahim: 7";
++
++// Pecah teks per grapheme cluster (bukan per code point) untuk animasi
++// ketik. Teks Arab bertanda baca (harakat/tasydid/tanwin) terdiri dari huruf
++// dasar + tanda gabung terpisah; kalau dipecah per code point, tanda itu
++// bisa muncul belakangan dari hurufnya. Intl.Segmenter menjaganya menyatu.
++// Fallback ke spread biasa bila Intl.Segmenter belum tersedia.
++function toGraphemes(text: string, locale: string): string[] {
++  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
++    const segmenter = new Intl.Segmenter(locale, { granularity: "grapheme" });
++    return Array.from(segmenter.segment(text), (s) => s.segment);
++  }
++  return [...text];
++}
+ 
+ interface Props {
+   // Diisi dari server (lihat lib/getKaroselImages.ts) — array path publik
+@@ -179,7 +195,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
+ 
+   useEffect(() => {
+     if (phase !== "arabic") return;
+-    const chars = [...ARABIC];
++    const chars = toGraphemes(ARABIC, "ar");
+     let i = 0;
+     const interval = setInterval(() => {
+       i++;
+@@ -201,7 +217,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
+ 
+   useEffect(() => {
+     if (phase !== "indo") return;
+-    const chars = [...INDONESIAN];
++    const chars = toGraphemes(INDONESIAN, "id");
+     let i = 0;
+     const interval = setInterval(() => {
+       i++;
+@@ -385,7 +401,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
+               <div className="fade-up flex flex-col items-center gap-3">
+                 <OrnamentDivider className="w-20 h-1" />
+                 <p className="text-kicker text-[10px] uppercase">
+-                  QS. Ar-Rum : 21
++                  {QUOTE_SOURCE}
+                 </p>
+               </div>
+             )}
+diff --git a/app/InvitationPageClient.tsx b/app/InvitationPageClient.tsx
+index 3d00a7a..3456805 100644
+--- a/app/InvitationPageClient.tsx
++++ b/app/InvitationPageClient.tsx
+@@ -15,6 +15,7 @@ import QuotesSection from "./Components/QuotesSection";
+ import WishesSection from "./Components/WishesSection";
+ import DressCodeSection from "./Components/DressCodeSection";
+ import MusicPlayer, { MusicPlayerHandle } from "./Components/MusicPlayer";
++import { resolveGuestName } from "../lib/guestName";
+ 
+ interface InvitationContentProps {
+   carouselImages: string[];
+@@ -28,8 +29,14 @@ export default function InvitationContent({
+   data: dataProp,
+ }: InvitationContentProps) {
+   const searchParams = useSearchParams();
+-  const guestName = guestNameProp ?? searchParams.get("to") ?? "Tamu Undangan";
++  // ?to=Nama+Tamu — di-decode oleh useSearchParams; resolveGuestName hanya
++  // merapikan dan memberi nama bawaan bila kosong.
++  const guestName = resolveGuestName(guestNameProp ?? searchParams.get("to"));
+   const data = dataProp ?? weddingData;
++  // Inisial stempel amplop diturunkan dari data (mempelai wanita lebih dulu,
++  // sama seperti urutan nama di Hero). Spread agar aman untuk karakter non-BMP.
++  const initial = (name: string) => Array.from(name.trim())[0]?.toUpperCase() ?? "";
++  const initials = `${initial(data.bride.name)}&${initial(data.groom.name)}`;
+   const [opened, setOpened] = useState(false);
+   const musicRef = useRef<MusicPlayerHandle>(null);
+ 
+@@ -40,9 +47,9 @@ export default function InvitationContent({
+ 
+   return (
+     <main className="min-h-screen bg-[#f4f6eb] overflow-x-hidden">
+-      {!opened && <EnvelopeOpener guestName={guestName} onOpen={handleEnvelopeOpen} />}
++      {!opened && <EnvelopeOpener guestName={guestName} onOpen={handleEnvelopeOpen} initials={initials} />}
+ 
+-      <MusicPlayer ref={musicRef} src="/music/wedding-song.mp3" />
++      <MusicPlayer ref={musicRef} src={data.music?.src} />
+ 
+       <HeroSection guestName={guestName} data={data} />
+       <QuotesSection carouselImages={carouselImages} />
+diff --git a/app/api/blast/route.ts b/app/api/blast/route.ts
+index 0464ef2..ae1565a 100644
+--- a/app/api/blast/route.ts
++++ b/app/api/blast/route.ts
+@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
+ import prisma from "@/lib/db";
+ import { getDevices, sendMessage } from "@/lib/fonnte/client";
+ import { weddingData } from "@/config/weddingData";
++import { formatEventLocation } from "@/lib/eventFormat";
+ 
+ export async function POST(req: NextRequest) {
+   try {
+@@ -38,7 +39,7 @@ export async function POST(req: NextRequest) {
+       `Kepada Yth.\n*${guest.name}*\n\n` +
+       `Dengan memohon rahmat dan ridho Allah Subhanahuwata'ala, kami bermaksud mengundang *${guest.name}* untuk menghadiri acara pernikahan kami yang akan dilaksanakan pada:\n\n` +
+       `🗓️ Hari/Tanggal: ${akad.day}, ${akad.date}\n` +
+-      `📍 Lokasi: ${akad.venue} (Maps terlampir)\n\n` +
++      `📍 Lokasi: ${formatEventLocation(akad)} (Maps terlampir)\n\n` +
+       `Link undangan digital untuk ${guest.name}:\n` +
+       `${invitationUrl}\n\n` +
+       `Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n` +
+diff --git a/app/invitation/[slug]/page.tsx b/app/invitation/[slug]/page.tsx
+index 1af9152..c67625a 100644
+--- a/app/invitation/[slug]/page.tsx
++++ b/app/invitation/[slug]/page.tsx
+@@ -4,33 +4,31 @@ import InvitationClient from "@/app/InvitationPageClient";
+ import { weddingData } from "@/config/weddingData";
+ import type { Metadata } from "next";
+ import { getKaroselImages } from "@/lib/getKaroselImages";
++import { resolveGuestName } from "@/lib/guestName";
++import {
++  buildOpenGraphImages,
++  getSiteUrl,
++  inviteDescription,
++  inviteTitle,
++} from "@/lib/siteMetadata";
+ 
+ type Props = {
+   params: Promise<{ slug: string }>;
+ };
+ 
+-const SITE_URL =
+-  process.env.NEXT_PUBLIC_BASE_URL ?? "https://undangandigital-eight.vercel.app";
+-
+-const OG_IMAGE_URL =
+-  "https://res.cloudinary.com/dzjydhoc7/image/upload/v1789303474/bg_wfd5um.jpg";
+-
+ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+   const { slug } = await params;
+ 
+   const guest = await prisma.guest.findUnique({ where: { slug } });
+ 
+-  const { groom, bride, akad } = weddingData;
+-
+-  const coupleTitle = `${groom.name} & ${bride.name}`;
+-
+-  const title = `Undangan Pernikahan ${coupleTitle}`;
+-
++  // Judul & deskripsi dibangun dari weddingData (lib/siteMetadata.ts).
++  const title = inviteTitle;
+   const description = guest
+-    ? `Kepada Yth. ${guest.name}, dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di pernikahan ${coupleTitle} pada ${akad.day}, ${akad.date} di ${akad.venue}.`
+-    : `Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di pernikahan ${coupleTitle} pada ${akad.day}, ${akad.date} di ${akad.venue}.`;
++    ? `Kepada Yth. ${resolveGuestName(guest.name)}, ${inviteDescription.charAt(0).toLowerCase()}${inviteDescription.slice(1)}`
++    : inviteDescription;
+ 
+-  const url = `${SITE_URL}/invitation/${slug}`;
++  const url = `${getSiteUrl()}/invitation/${slug}`;
++  const images = buildOpenGraphImages(1080, 1080);
+ 
+   return {
+     title,
+@@ -39,23 +37,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
+       title,
+       description,
+       url,
+-      siteName: `Undangan ${coupleTitle}`,
+-      images: [
+-        {
+-          url: OG_IMAGE_URL,
+-          width: 1080,
+-          height: 1080,
+-          alt: title,
+-        },
+-      ],
++      siteName: inviteTitle,
++      // Kosong sampai weddingData.ogImage diisi aset resmi Aura & Jauhar.
++      images,
+       type: "website",
+       locale: "id_ID",
+     },
+     twitter: {
+-      card: "summary_large_image",
++      card: images.length ? "summary_large_image" : "summary",
+       title,
+       description,
+-      images: [OG_IMAGE_URL],
++      images: images.map((img) => img.url),
+     },
+   };
+ }
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 374299f..3f1fea0 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -2,6 +2,15 @@ import type { Metadata, Viewport } from "next";
+ import "./globals.css";
+ import { Amiri, Cormorant_Garamond, Nunito } from "next/font/google";
+ import { cn } from "@/lib/utils";
++import {
++  buildOpenGraphImages,
++  coupleTitle,
++  getSiteUrl,
++  inviteDescription,
++  inviteKeywords,
++  inviteShortDescription,
++  inviteTitle,
++} from "@/lib/siteMetadata";
+ 
+ // Elegant display serif for names, headings and accents — replaces the
+ // earlier casual "Caveat" handwriting font, which read as a whiteboard
+@@ -29,35 +38,31 @@ const amiri = Amiri({
+   weight: ["400", "700"],
+ });
+ 
+-const siteUrl = "https://weddinginvnana.vercel.app";
++// Domain publik belum ditentukan — getSiteUrl() memakai NEXT_PUBLIC_BASE_URL /
++// VERCEL_URL / localhost, bukan domain karangan. Semua teks metadata
++// bersumber dari config/weddingData.ts lewat lib/siteMetadata.ts.
++const siteUrl = getSiteUrl();
+ 
+ export const metadata: Metadata = {
+   metadataBase: new URL(siteUrl),
+   title: {
+-    default: "Undangan Pernikahan",
+-    template: "%s | Undangan",
++    default: inviteTitle,
++    template: `%s | ${coupleTitle}`,
+   },
+-  description:
+-    "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menyaksikan momen sakral pernikahan Khaharani & Yono.",
+-  keywords: ["undangan pernikahan", "wedding invitation", "Khaharani", "Yono", "undangan digital"],
+-  authors: [{ name: "Khaharani & Yono" }],
++  description: inviteDescription,
++  keywords: inviteKeywords,
++  authors: [{ name: coupleTitle }],
+   category: "wedding invitation",
+   robots: { index: false, follow: false },
+   openGraph: {
+-    title: "Undangan Pernikahan",
+-    description: "Minggu, 16 Agustus 2026 — Bandung, Jawa Barat",
++    title: inviteTitle,
++    description: inviteShortDescription,
+     url: siteUrl,
+-    siteName: "Undangan Pernikahan",
++    siteName: inviteTitle,
+     type: "website",
+     locale: "id_ID",
+-    images: [
+-      {
+-        url: "https://res.cloudinary.com/dzjydhoc7/image/upload/v1784378310/couple_rwujja.png",
+-        width: 1200,
+-        height: 630,
+-        alt: "Khaharani & Yono",
+-      },
+-    ],
++    // Kosong sampai weddingData.ogImage diisi aset resmi Aura & Jauhar.
++    images: buildOpenGraphImages(),
+   },
+ };
+ 
+diff --git a/config/weddingData.ts b/config/weddingData.ts
+index 2c4de9e..d5184e7 100644
+--- a/config/weddingData.ts
++++ b/config/weddingData.ts
+@@ -1,53 +1,98 @@
+ import heroImage from "../public/bg.jpeg";
+ import coupleImage from "../public/bg.jpeg";
+ 
++/**
++ * Satu acara dalam rangkaian undangan.
++ * Hanya `day` dan `date` yang wajib — sisanya opsional supaya acara yang
++ * detailnya belum diumumkan (mis. resepsi) tidak perlu diisi data karangan.
++ */
++export interface EventInfo {
++  /** Judul acara, tampil di sidebar vertikal kartu. */
++  label?: string;
++  day: string;
++  date: string;
++  /** Tanggal Hijriah, mis. "24 Rajab 1448 H". */
++  hijri?: string;
++  time?: string;
++  venue?: string;
++  address?: string;
++  /** Path foto di bagian atas kartu (public/). */
++  image?: string;
++}
++
++// ── Acara utama: Pengajian Pra Nikah ──
++// Dipertahankan di key `akad` supaya antarmuka komponen (Hero, Closing,
++// Event, API blast) tidak perlu diubah — key ini berarti "acara utama".
++const pengajian: EventInfo = {
++  label: "Pengajian Pra Nikah",
++  day: "Sabtu",
++  date: "02 Januari 2027",
++  hijri: "24 Rajab 1448 H",
++  time: "10.00–14.00 WIB",
++  // Nama tempat belum diberikan — hanya alamat lengkap.
++  address:
++    "Jl. Sukamaju Gondangdia Residence 2 Blok N no.10, RT 05 RW 07, Cipadung Kulon, Panyileukan, Bandung",
++};
++
++// ── Resepsi: baru hari & tanggal yang diketahui. Jam & lokasi BELUM
++// diberikan — jangan diisi sampai ada data resmi. ──
++const resepsi: EventInfo = {
++  label: "Resepsi",
++  day: "Selasa",
++  date: "05 Januari 2027",
++  image: "/resepsi.jpeg",
++};
++
+ export const weddingData = {
+     groom: {
+-      name: "Rakha",
+-      fullName: "Rakhasela Syam Kautsar",
++      name: "Jauhar",
++      fullName: "M. Jauhar Ismeth A",
+       photo: "/ABY01510.jpg.jpeg",
+-      father: "Udi Syamhudi (alm.)",
+-      mother: "Eri Khaeriah",
++      // Nama ayah belum diberikan — dikosongkan (CoupleSection menampilkan
++      // hanya nama ibu).
++      father: "",
++      mother: "Eti Rosmawati Noor",
++      childLabel: "Putra keempat dari",
+       instagram : ""
+     },
+     bride: {
+-      name: "Ahel",
+-      fullName: "Racheel Syifa Muthmainnah",
++      name: "Aura",
++      fullName: "Aura Septiara Putri",
+       photo: "/ABY01518.jpg.jpeg",
+-      father: "Tantan Suwita",
+-      mother: "Tri Wahyuningsih",
++      father: "Fatahillah Zulkarnaen",
++      mother: "Sri Maryati",
++      childLabel: "Putri kedua dari",
+       instagram : ""
+     },
+     heroImage: heroImage,
+     coupleImage: coupleImage,
+-    weddingDate: "2026-09-27T08:00:00",
++    // Countdown menuju acara utama. Offset +07:00 (WIB) eksplisit supaya hasilnya
++    // sama di perangkat tamu mana pun, bukan bergantung zona waktu browser.
++    weddingDate: "2027-01-02T10:00:00+07:00",
+     heroGallery: [
+       "/bg.jpeg",
+       "/2.jpeg",
+     ],
+ 
+-    // ── Sesi 1: Akad Nikah ──
+-    akad: {
+-      day: "Minggu",
+-      date: "27 September 2026",
+-      time: "08.00 – 11.00 WIB",
+-      venue: "Rumah Kayu Bandung",
+-      address: "Jl. Ciwaregu No.3-B, Sukamaju, Kec. Cibeunying Kidul, Kota Bandung, Jawa Barat 40121",
+-    },
++    akad: pengajian,
++    resepsi,
++
++    // Link Google Maps pendek tidak bisa dipakai sebagai src iframe, jadi
++    // tidak ada embed — EventSection menampilkan panel peta dengan tombol
++    // yang membuka `googleMapsUrl`. Isi `googleMapsEmbed` (URL
++    // google.com/maps/embed?pb=...) hanya jika sudah punya URL embed resmi.
++    googleMapsEmbed: "",
++    googleMapsUrl: "https://maps.app.goo.gl/QiGit27fY7fD7pmT6?g_st=ac",
++
++    // Soundtrack: INSTRUMENTAL. Kosongkan sampai file instrumental yang
++    // valid ada di public/ (mis. "/music/instrumental.mp3"). Jangan arahkan
++    // ke lagu lama — lihat laporan Milestone 4.
++    music: { src: "" },
++
++    // Gambar pratinjau link (Open Graph). Kosong = tanpa gambar. Isi dengan
++    // path/URL foto resmi Aura & Jauhar (rasio ±1200×630).
++    ogImage: "",
+ 
+-    // ── Sesi 2: Resepsi — hari & lokasi sama dengan Akad, hanya beda
+-    // jam mulai/selesai (jeda 30 menit setelah akad selesai). ──
+-resepsi: {
+-  day: "Minggu",
+-  date: "27 September 2026",
+-  time: "11.30 – 14.30 WIB",
+-  venue: "Rumah Kayu",
+-  address: "Jl. Ciwaregu No.3-B, Sukamaju, Kec. Cibeunying Kidul, Kota Bandung, Jawa Barat 40121",
+-  image: "/resepsi.jpeg",
+-},
+-    googleMapsEmbed:
+-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19393.525956186077!2d107.61076352070998!3d-6.899842706403296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7c7ce0fc88b%3A0x5add0e12c1879f3!2sRumah%20Kayu%20Bandung%20Ciwaregu!5e0!3m2!1sid!2sid!4v1789196983409!5m2!1sid!2sid",
+-    googleMapsUrl: "https://maps.app.goo.gl/bYbqsr6fJ7heTk9A7",
+     dressCode: {
+       theme: "Earthy Harmony",
+       description:
+diff --git a/lib/eventFormat.ts b/lib/eventFormat.ts
+new file mode 100644
+index 0000000..8a19dca
+--- /dev/null
++++ b/lib/eventFormat.ts
+@@ -0,0 +1,15 @@
++import type { EventInfo } from "@/config/weddingData";
++
++/**
++ * Gabungkan nama tempat dan alamat yang tersedia menjadi satu baris.
++ * Tidak pernah menghasilkan "undefined" — kalau keduanya kosong, hasilnya
++ * string kosong dan pemanggil memutuskan tampilan cadangannya.
++ */
++export function formatEventLocation(
++  event: Pick<EventInfo, "venue" | "address">
++): string {
++  return [event.venue, event.address]
++    .map((part) => part?.trim())
++    .filter((part): part is string => Boolean(part))
++    .join(", ");
++}
+diff --git a/lib/guestName.ts b/lib/guestName.ts
+new file mode 100644
+index 0000000..685af88
+--- /dev/null
++++ b/lib/guestName.ts
+@@ -0,0 +1,30 @@
++/** Nama tamu bawaan ketika `?to=` tidak ada atau kosong. */
++export const DEFAULT_GUEST_NAME = "Tamu Undangan";
++
++const MAX_GUEST_NAME_LENGTH = 80;
++
++/**
++ * Normalisasi nama tamu dari query string (`?to=Nama+Tamu`) atau database.
++ *
++ * `URLSearchParams` / `useSearchParams` sudah men-decode "+" dan "%XX",
++ * jadi di sini hanya merapikan hasilnya: buang karakter kontrol, rapikan
++ * spasi, batasi panjang, dan kembali ke nama bawaan bila hasilnya kosong
++ * (mis. `?to=` atau `?to=%20`). Output tetap diperlakukan sebagai teks —
++ * React meng-escape-nya, tidak pernah dipasang sebagai HTML.
++ */
++export function resolveGuestName(raw: string | null | undefined): string {
++  if (raw == null) return DEFAULT_GUEST_NAME;
++
++  const cleaned = raw
++    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, "")
++    .replace(/\s+/g, " ")
++    .trim();
++
++  if (!cleaned) return DEFAULT_GUEST_NAME;
++
++  // Potong per code point supaya emoji/surrogate pair tidak terbelah.
++  const chars = Array.from(cleaned);
++  return chars.length > MAX_GUEST_NAME_LENGTH
++    ? chars.slice(0, MAX_GUEST_NAME_LENGTH).join("").trimEnd()
++    : cleaned;
++}
+diff --git a/lib/siteMetadata.ts b/lib/siteMetadata.ts
+new file mode 100644
+index 0000000..628d85d
+--- /dev/null
++++ b/lib/siteMetadata.ts
+@@ -0,0 +1,60 @@
++import { weddingData } from "@/config/weddingData";
++
++/**
++ * URL dasar situs untuk metadata. Sengaja TIDAK memakai domain bawaan:
++ * domain publik belum ditentukan. Urutan: NEXT_PUBLIC_BASE_URL → VERCEL_URL
++ * (disuplai Vercel saat deploy) → localhost untuk pengembangan.
++ */
++export function getSiteUrl(): string {
++  const explicit = process.env.NEXT_PUBLIC_BASE_URL?.trim();
++  if (explicit) return explicit.replace(/\/+$/, "");
++  const vercel = process.env.VERCEL_URL?.trim();
++  if (vercel) return `https://${vercel}`;
++  return "http://localhost:3000";
++}
++
++const { groom, bride, akad, ogImage } = weddingData;
++
++export const coupleTitle = `${bride.name} & ${groom.name}`;
++export const mainEventLabel = akad.label ?? "Acara";
++export const inviteTitle = `Undangan ${mainEventLabel} ${coupleTitle}`;
++
++/** "Sabtu, 02 Januari 2027" */
++export const mainEventWhen = `${akad.day}, ${akad.date}`;
++
++/** Deskripsi generik (tanpa nama tamu). */
++export const inviteDescription =
++  `Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk ` +
++  `menghadiri ${mainEventLabel} ${coupleTitle} pada ${mainEventWhen}` +
++  (akad.time ? ` pukul ${akad.time}` : "") +
++  ".";
++
++/** Deskripsi singkat untuk kartu pratinjau Open Graph. */
++export const inviteShortDescription =
++  [mainEventWhen, akad.time].filter(Boolean).join(", ") +
++  " — Bandung, Jawa Barat";
++
++export const inviteKeywords = [
++  "undangan digital",
++  "pengajian pra nikah",
++  "undangan pernikahan",
++  "wedding invitation",
++  groom.name,
++  bride.name,
++];
++
++/** Gambar OG hanya disertakan bila sudah ada aset resmi di weddingData. */
++export function buildOpenGraphImages(
++  width = 1200,
++  height = 630
++): { url: string; width: number; height: number; alt: string }[] {
++  if (!ogImage) return [];
++  return [
++    {
++      url: ogImage,
++      width,
++      height,
++      alt: `${coupleTitle} — ${mainEventLabel}, ${mainEventWhen}`,
++    },
++  ];
++}

@@ -30,20 +30,37 @@ export async function POST(req: NextRequest) {
 
     const invitationUrl = `${baseUrl}/invitation/${guest.slug}`;
 
-    const { groom, bride, pengajian, resepsi, shareImage } = weddingData;
+    const {
+      groom,
+      bride,
+      pengajian,
+      resepsi,
+      googleMapsUrl,
+      shareImage,
+    } = weddingData;
+
     const coupleName = `${bride.name} & ${groom.name}`;
+
+    // Gabungkan venue + address; field kosong dilewati.
+    const location = [pengajian.venue, pengajian.address]
+      .filter(Boolean)
+      .join(", ");
+
+    const dateLine = pengajian.hijriDate
+      ? `${pengajian.day}, ${pengajian.date} (${pengajian.hijriDate})`
+      : `${pengajian.day}, ${pengajian.date}`;
 
     const message =
       `*Assalamu'alaikum Wr. Wb.*\n\n` +
       `Kepada Yth.\n*${guest.name}*\n\n` +
       `Dengan memohon rahmat dan ridho Allah Subhanahuwata'ala, kami bermaksud mengundang *${guest.name}* untuk menghadiri acara ${pengajian.name} kami yang akan dilaksanakan pada:\n\n` +
-      `🗓️ Hari/Tanggal: ${pengajian.day}, ${pengajian.date} (${pengajian.hijriDate})\n` +
-      `🕙 Waktu: ${pengajian.time}\n` +
-      `📍 Lokasi: ${pengajian.venue}, ${pengajian.address}\n` +
-      `🗺️ Maps: ${weddingData.googleMapsUrl}\n\n` +
-      `Resepsi: ${resepsi.day}, ${resepsi.date}\n\n` +
+      `🗓️ Hari/Tanggal: ${dateLine}\n` +
+      (pengajian.time ? `🕙 Waktu: ${pengajian.time}\n` : "") +
+      (location ? `📍 Lokasi: ${location}\n` : "") +
+      `\nResepsi: ${resepsi.day}, ${resepsi.date}\n\n` +
       `Link undangan digital untuk ${guest.name}:\n` +
       `${invitationUrl}\n\n` +
+      `🗺️ Maps: ${googleMapsUrl}\n\n` +
       `Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n` +
       `*Wassalamu'alaikum Wr. Wb.*\n` +
       `${coupleName} 💍\n\n` +
