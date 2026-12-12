@@ -22,7 +22,7 @@ interface Props {
 // Divider — identik dengan Hero/Quotes/DressCode.
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -43,16 +43,16 @@ const stagger: Variants = {
 };
 
 // Kartu kaca — sama persis strukturnya dengan .quote-card (Quotes) dan
-// .dc-color-card (DressCode): kaca putih tipis di atas latar abu muda.
+// .dc-color-card (DressCode): kaca ivory tipis di atas latar ivory.
 function GlassCard({ children }: { children: React.ReactNode }) {
   return (
     <div
       style={{
-        background: "rgba(255,255,255,0.65)",
-        border: "1px solid rgba(0,0,0,0.06)",
+        background: "color-mix(in srgb, var(--invitation-surface) 65%, transparent)",
+        border: "1px solid var(--invitation-border)",
         borderRadius: 20,
         backdropFilter: "blur(8px)",
-        boxShadow: "0 16px 40px -20px rgba(20,20,20,0.16)",
+        boxShadow: "0 16px 40px -20px color-mix(in srgb, var(--invitation-forest) 16%, transparent)",
         padding: "22px 20px",
         position: "relative",
       }}
@@ -72,10 +72,10 @@ function CopyButton({ copied, onClick }: { copied: boolean; onClick: () => void 
         fontSize: "10px",
         letterSpacing: "0.2em",
         textTransform: "uppercase",
-        border: copied ? "1px solid var(--invitation-forest, #868a8a)" : "1px solid rgba(0,0,0,0.12)",
+        border: copied ? "1px solid var(--invitation-forest)" : "1px solid var(--invitation-border)",
         borderRadius: 9999,
-        background: copied ? "var(--invitation-forest, #868a8a)" : "rgba(255,255,255,0.5)",
-        color: copied ? "#fff" : "var(--invitation-muted, #98988f)",
+        background: copied ? "var(--invitation-forest)" : "color-mix(in srgb, var(--invitation-surface) 50%, transparent)",
+        color: copied ? "var(--invitation-cream)" : "var(--invitation-muted-text)",
         padding: "8px 14px",
         cursor: "pointer",
         display: "flex",
@@ -107,7 +107,7 @@ function BankCard({ account }: { account: { bank: string; accountNumber: string;
             <p className="text-kicker" style={{ fontSize: 9, marginBottom: 4 }}>
               {account.bank}
             </p>
-            <p style={{ color: "var(--invitation-muted, #98988f)", fontSize: "0.72rem", marginBottom: 6 }}>
+            <p style={{ color: "var(--invitation-muted-text)", fontSize: "0.72rem", marginBottom: 6 }}>
               {account.accountName}
             </p>
             <p
@@ -115,7 +115,7 @@ function BankCard({ account }: { account: { bank: string; accountNumber: string;
                 fontFamily: "var(--font-display, serif)",
                 fontStyle: "italic",
                 fontSize: "1.3rem",
-                color: "var(--foreground, #1a1a1a)",
+                color: "var(--foreground)",
                 letterSpacing: "0.03em",
               }}
             >
@@ -143,12 +143,12 @@ function WishlistCard({ item }: { item: WishlistItem }) {
         alignItems: "center",
         justifyContent: "space-between",
         gap: 12,
-        background: hasLink ? "rgba(255,255,255,0.65)" : "rgba(255,255,255,0.35)",
-        border: hasLink ? "1px solid rgba(0,0,0,0.06)" : "1px dashed rgba(0,0,0,0.14)",
+        background: hasLink ? "color-mix(in srgb, var(--invitation-surface) 65%, transparent)" : "color-mix(in srgb, var(--invitation-surface) 35%, transparent)",
+        border: hasLink ? "1px solid var(--invitation-border)" : "1px dashed var(--invitation-border)",
         borderRadius: 16,
         padding: "14px 18px",
         backdropFilter: "blur(8px)",
-        boxShadow: hasLink ? "0 12px 32px -18px rgba(20,20,20,0.16)" : "none",
+        boxShadow: hasLink ? "0 12px 32px -18px color-mix(in srgb, var(--invitation-forest) 16%, transparent)" : "none",
         transition: "transform 0.25s ease, box-shadow 0.25s ease",
       }}
     >
@@ -157,7 +157,7 @@ function WishlistCard({ item }: { item: WishlistItem }) {
           fontFamily: "var(--font-body, sans-serif)",
           fontSize: "0.88rem",
           fontWeight: 500,
-          color: hasLink ? "var(--foreground, #1a1a1a)" : "var(--invitation-muted, #98988f)",
+          color: hasLink ? "var(--foreground)" : "var(--invitation-muted-text)",
         }}
       >
         {item.name}
@@ -174,8 +174,8 @@ function WishlistCard({ item }: { item: WishlistItem }) {
             fontSize: "10px",
             letterSpacing: "0.15em",
             textTransform: "uppercase",
-            color: "#fff",
-            background: "var(--invitation-forest, #868a8a)",
+            color: "var(--invitation-cream)",
+            background: "var(--invitation-forest)",
             borderRadius: 9999,
             padding: "7px 14px",
           }}
@@ -221,12 +221,16 @@ export default function GiftSection({ data }: Props) {
   };
 
   const wishlist = data.gift.wishlist ?? [];
+  const hasAddress = Boolean(data.gift.address);
+  const hasAccounts = data.gift.bankAccounts.length > 0;
+
+  if (!hasAddress && !hasAccounts) return null;
 
   return (
     <section className="bg-luxury-vignette relative py-24 px-6 overflow-hidden">
       <motion.div
         className="w-full h-px"
-        style={{ background: "var(--invitation-muted, #98988f)", opacity: 0.25 }}
+        style={{ background: "var(--invitation-muted)", opacity: 0.25 }}
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: false }}
@@ -247,7 +251,7 @@ export default function GiftSection({ data }: Props) {
           <h2
             className="italic leading-tight"
             style={{
-              color: "var(--foreground, #1a1a1a)",
+              color: "var(--foreground)",
               fontFamily: "var(--font-display, serif)",
               fontSize: "clamp(2.2rem, 8vw, 3rem)",
             }}
@@ -259,7 +263,7 @@ export default function GiftSection({ data }: Props) {
           </div>
           <p
             style={{
-              color: "var(--invitation-muted, #98988f)",
+              color: "var(--invitation-muted-text)",
               fontFamily: "var(--font-body, sans-serif)",
               fontSize: "0.85rem",
               lineHeight: 1.7,
@@ -271,6 +275,7 @@ export default function GiftSection({ data }: Props) {
           </p>
         </motion.div>
 
+        {hasAddress && (
         <motion.div variants={fadeUp} style={{ marginBottom: 24 }}>
           <GlassCard>
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
@@ -280,8 +285,8 @@ export default function GiftSection({ data }: Props) {
                     width: 32,
                     height: 32,
                     borderRadius: "50%",
-                    border: "2px solid var(--invitation-gold, #b0b0aa)",
-                    boxShadow: "0 0 0 4px rgba(0,0,0,0.03)",
+                    border: "2px solid var(--invitation-gold)",
+                    boxShadow: "0 0 0 4px color-mix(in srgb, var(--invitation-forest) 3%, transparent)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -289,7 +294,7 @@ export default function GiftSection({ data }: Props) {
                     marginTop: 2,
                   }}
                 >
-                  <Gift style={{ width: 14, height: 14, color: "var(--invitation-forest, #868a8a)" }} />
+                  <Gift style={{ width: 14, height: 14, color: "var(--invitation-forest)" }} />
                 </div>
                 <div>
                   <p className="text-kicker" style={{ fontSize: 9, marginBottom: 6 }}>
@@ -299,7 +304,7 @@ export default function GiftSection({ data }: Props) {
                     style={{
                       fontFamily: "var(--font-body, sans-serif)",
                       fontSize: "0.85rem",
-                      color: "var(--foreground, #1a1a1a)",
+                      color: "var(--foreground)",
                       lineHeight: 1.6,
                     }}
                   >
@@ -311,14 +316,17 @@ export default function GiftSection({ data }: Props) {
             </div>
           </GlassCard>
         </motion.div>
+        )}
 
+        {hasAccounts && (
         <motion.div variants={fadeUp} style={{ display: "flex", alignItems: "center", gap: 12, margin: "28px 0" }}>
-          <div style={{ flex: 1, height: 1, background: "rgba(0,0,0,0.08)" }} />
+          <div style={{ flex: 1, height: 1, background: "color-mix(in srgb, var(--invitation-forest) 8%, transparent)" }} />
           <p className="text-kicker" style={{ fontSize: 9, flexShrink: 0 }}>
-            atau transfer via
+            {hasAddress ? "atau transfer via" : "transfer via"}
           </p>
-          <div style={{ flex: 1, height: 1, background: "rgba(0,0,0,0.08)" }} />
+          <div style={{ flex: 1, height: 1, background: "color-mix(in srgb, var(--invitation-forest) 8%, transparent)" }} />
         </motion.div>
+        )}
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           {data.gift.bankAccounts.map((acc) => (
@@ -332,7 +340,7 @@ export default function GiftSection({ data }: Props) {
 
       <motion.div
         className="w-full h-px mt-16"
-        style={{ background: "var(--invitation-muted, #98988f)", opacity: 0.25 }}
+        style={{ background: "var(--invitation-muted)", opacity: 0.25 }}
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: false }}

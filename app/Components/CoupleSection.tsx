@@ -5,21 +5,13 @@ import { motion, useInView, type Variants } from "framer-motion";
 import Image from "next/image";
 import { Instagram } from "lucide-react";
 
-// ── Palette (matching HeroSection / QuotesSection / globals.css) ────
-// --invitation-cream  #fafafa   lightest paper
-// --invitation-bg     #f2f2f0   section background
-// --invitation-forest #868a8a   graphite panel (renamed, but kept as
-//                                the "dark" surface used behind the
-//                                vertical Groom/Bride label)
-// --invitation-gold   #b0b0aa   muted silver accent
-// --invitation-muted  #98988f   secondary text / hairlines
-// --font-display                serif italic, used for the couple's names
-// --font-body                    sans-serif, used for labels/body copy
+// Warna mengikuti token --invitation-* di app/globals.css.
 
 interface Person {
   fullName: string;
-  father: string;
+  father?: string;
   mother: string;
+  birthOrder: string;
   photo: string;
   instagram?: string; // handle without "@", optional
 }
@@ -49,7 +41,7 @@ const itemVariants: Variants = {
 // drawing its own. ───────────────────────────────────────────────
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -88,7 +80,7 @@ const PersonPhoto = ({
   </motion.div>
 );
 
-// ── Info card: dark graphite label column + light detail column —
+// ── Info card: forest-green label column + light detail column —
 // mirrors the split card from the screenshot instead of the old
 // symmetric "PersonCard" text block. ─────────────────────────────
 const PersonCard = ({
@@ -98,15 +90,15 @@ const PersonCard = ({
   instagram,
   role,
   roleLabel,
-  childLabel,
+  birthOrder,
 }: {
   fullName: string;
-  father: string;
+  father?: string;
   mother: string;
   instagram?: string;
   role: "groom" | "bride";
   roleLabel: string;
-  childLabel: string;
+  birthOrder: string;
 }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
@@ -119,18 +111,18 @@ const PersonCard = ({
       animate={isInView ? "visible" : "hidden"}
       className="relative flex overflow-hidden rounded-b-3xl border"
       style={{
-        borderColor: "rgba(0,0,0,0.06)",
-        background: "var(--invitation-cream, #fafafa)",
-        boxShadow: "0 24px 48px -28px rgba(20,20,20,0.18)",
+        borderColor: "color-mix(in srgb, var(--invitation-gold) 80%, transparent)",
+        background: "var(--invitation-surface)",
+        boxShadow: "0 24px 48px -28px color-mix(in srgb, var(--invitation-forest) 18%, transparent)",
       }}
     >
       {/* Vertical role label */}
       <div
         className="flex w-16 sm:w-20 shrink-0 items-center justify-center py-8"
-        style={{ background: "var(--invitation-forest, #868a8a)" }}
+        style={{ background: "var(--invitation-forest)" }}
       >
         <span
-          className="uppercase tracking-[0.35em] text-xs sm:text-sm text-white/90"
+          className="uppercase tracking-[0.35em] text-xs sm:text-sm text-invitation-cream/90"
           style={{
             writingMode: "vertical-rl",
             transform: role === "groom" ? "rotate(180deg)" : undefined,
@@ -147,7 +139,7 @@ const PersonCard = ({
           variants={itemVariants}
           className="italic leading-tight"
           style={{
-            color: "var(--foreground, #1a1a1a)",
+            color: "var(--foreground)",
             fontFamily: "var(--font-display, serif)",
             fontSize: "clamp(1.75rem, 6vw, 2.5rem)",
           }}
@@ -158,15 +150,16 @@ const PersonCard = ({
         <motion.div variants={itemVariants} className="mt-4 space-y-1">
           <p
             className="text-[10px] uppercase tracking-[0.35em]"
-            style={{ color: "var(--invitation-muted, #98988f)" }}
+            style={{ color: "var(--invitation-muted-text)" }}
           >
-            {childLabel}
+            {birthOrder}
           </p>
           <p
             className="text-sm"
-            style={{ color: "var(--foreground, #1a1a1a)", opacity: 0.75 }}
+            style={{ color: "var(--foreground)", opacity: 0.75 }}
           >
-            {father} &amp; {mother}
+            {role === "groom" ? "Putra" : "Putri"} dari{" "}
+            {father && <>Bapak {father} &amp; </>}Ibu {mother}
           </p>
         </motion.div>
 
@@ -176,9 +169,9 @@ const PersonCard = ({
             href={`https://instagram.com/${instagram}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-white transition-opacity hover:opacity-90"
+            className="mt-5 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-invitation-cream transition-opacity hover:opacity-90"
             style={{
-              background: "var(--invitation-forest, #868a8a)",
+              background: "var(--invitation-forest)",
               fontFamily: "var(--font-body, sans-serif)",
             }}
           >
@@ -192,7 +185,7 @@ const PersonCard = ({
           elsewhere in the invitation instead of a doodle. */}
       <span
         className="absolute bottom-3 right-3 h-2.5 w-2.5 rounded-full"
-        style={{ background: "var(--invitation-gold, #b0b0aa)" }}
+        style={{ background: "var(--invitation-gold)" }}
         aria-hidden="true"
       />
     </motion.div>
@@ -221,7 +214,7 @@ export default function CoupleSection({ data }: Props) {
         <h2
           className="italic"
           style={{
-            color: "var(--invitation-forest, #868a8a)",
+            color: "var(--invitation-forest)",
             fontFamily: "var(--font-display, serif)",
             fontSize: "clamp(2.25rem, 8vw, 3rem)",
           }}
@@ -241,7 +234,7 @@ export default function CoupleSection({ data }: Props) {
 
         <p
           className="mx-auto max-w-xs text-sm leading-relaxed"
-          style={{ color: "var(--foreground, #1a1a1a)", opacity: 0.75 }}
+          style={{ color: "var(--foreground)", opacity: 0.75 }}
         >
           {intro}
         </p>
@@ -257,7 +250,7 @@ export default function CoupleSection({ data }: Props) {
           instagram={data.bride.instagram}
           role="bride"
           roleLabel="Bride"
-          childLabel="Putri pertama dari"
+          birthOrder={data.bride.birthOrder}
         />
       </div>
 
@@ -273,7 +266,7 @@ export default function CoupleSection({ data }: Props) {
         <span
           className="italic text-3xl"
           style={{
-            color: "var(--invitation-gold, #b0b0aa)",
+            color: "var(--invitation-sage)",
             fontFamily: "var(--font-display, serif)",
           }}
         >
@@ -292,7 +285,7 @@ export default function CoupleSection({ data }: Props) {
           instagram={data.groom.instagram}
           role="groom"
           roleLabel="Groom"
-          childLabel="Putra pertama dari"
+          birthOrder={data.groom.birthOrder}
         />
       </div>
     </section>

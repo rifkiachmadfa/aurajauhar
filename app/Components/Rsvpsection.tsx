@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, MessageCircle, Users } from "lucide-react";
+import { weddingData } from "../../config/weddingData";
 import { useScrollReveal } from "../hooks/useScrollReveal.ts";
 
 interface Props {
@@ -12,10 +13,10 @@ interface Props {
 
 // ── Diselaraskan dengan HeroSection / QuotesSection / EventSection ──
 // Divider hairline tunggal, sama seperti section-section lain — bukan
-// lagi ornamen coretan tangan (doodle) hijau.
+// lagi ornamen coretan tangan (doodle).
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -28,9 +29,9 @@ const OrnamentDivider = ({
 // ── Dot divider — dipakai berulang di QuotesSection & EventSection ──
 const DotDivider = () => (
   <div className="dot-div">
-    <div className="h-px w-10" style={{ background: "var(--invitation-muted, #98988f)" }} />
-    <span style={{ background: "var(--invitation-gold, #b0b0aa)" }} />
-    <div className="h-px w-10" style={{ background: "var(--invitation-muted, #98988f)" }} />
+    <div className="h-px w-10" style={{ background: "var(--invitation-muted)" }} />
+    <span style={{ background: "var(--invitation-gold)" }} />
+    <div className="h-px w-10" style={{ background: "var(--invitation-muted)" }} />
   </div>
 );
 
@@ -45,9 +46,10 @@ export default function RSVPSection({ data, guestName }: Props) {
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = () => {
-    if (!name || !attendance) return;
+    if (!name || !attendance || !data.rsvpWhatsApp) return;
+    const { bride, groom, pengajian } = weddingData;
     const attendText = attendance === "hadir" ? `Hadir (${guests} orang)` : "Tidak dapat hadir";
-    const waText = `Assalamu'alaikum,\n\nSaya *${name}* ingin mengkonfirmasi kehadiran:\n*Status:* ${attendText}${message ? `\n*Pesan:* ${message}` : ""}\n\nUntuk pernikahan Rizky & Anisa, 14 Juni 2025.`;
+    const waText = `Assalamu'alaikum,\n\nSaya *${name}* ingin mengkonfirmasi kehadiran:\n*Status:* ${attendText}${message ? `\n*Pesan:* ${message}` : ""}\n\nUntuk ${pengajian.name} ${bride.name} & ${groom.name}, ${pengajian.date}.`;
     const url = `https://wa.me/${data.rsvpWhatsApp}?text=${encodeURIComponent(waText)}`;
     window.open(url, "_blank");
     setSubmitted(true);
@@ -56,10 +58,10 @@ export default function RSVPSection({ data, guestName }: Props) {
   const inputStyle = {
     width: "100%",
     padding: "12px 14px",
-    background: "rgba(255,255,255,0.7)",
-    border: "1px solid rgba(0,0,0,0.12)",
+    background: "color-mix(in srgb, var(--invitation-surface) 70%, transparent)",
+    border: "1px solid var(--invitation-border)",
     borderRadius: 10,
-    color: "var(--foreground, #1a1a1a)",
+    color: "var(--foreground)",
     fontSize: "0.9rem",
     fontFamily: "var(--font-body, sans-serif)",
     outline: "none",
@@ -71,20 +73,20 @@ export default function RSVPSection({ data, guestName }: Props) {
       <style>{`
         /* ── Kartu RSVP — kaca terang (frosted cream glass), senada
            dengan quote-card di QuotesSection, bukan lagi scrapbook
-           dengan tape & garis putus-putus hijau. ── */
+           dengan tape & garis putus-putus. ── */
         .rsvp-card {
-          background: rgba(255,255,255,0.65);
-          border: 1px solid rgba(0,0,0,0.06);
+          background: color-mix(in srgb, var(--invitation-surface) 65%, transparent);
+          border: 1px solid var(--invitation-border);
           border-radius: 28px;
           backdrop-filter: blur(8px);
-          box-shadow: 0 24px 60px -24px rgba(20,20,20,0.14);
+          box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--invitation-forest) 14%, transparent);
           padding: 36px 26px 30px;
           position: relative;
         }
 
         .rsvp-label {
           display: block;
-          color: var(--invitation-muted, #98988f);
+          color: var(--invitation-muted-text);
           font-size: 10px;
           letter-spacing: 0.3em;
           text-transform: uppercase;
@@ -93,20 +95,20 @@ export default function RSVPSection({ data, guestName }: Props) {
         }
 
         .rsvp-input:focus {
-          border-color: var(--invitation-forest, #868a8a) !important;
-          box-shadow: 0 0 0 3px rgba(134,138,138,0.12) !important;
+          border-color: var(--invitation-forest) !important;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--invitation-forest) 14%, transparent) !important;
         }
-        .rsvp-input::placeholder { color: var(--invitation-muted, #98988f); opacity: 0.6; }
+        .rsvp-input::placeholder { color: var(--invitation-muted-text); opacity: 0.6; }
         .rsvp-select { appearance: none; cursor: pointer; }
 
         /* Tombol pilihan kehadiran — pill, senada dengan gaya tombol
            minimalis lainnya (event-maps-btn, dsb). */
         .attend-btn {
           padding: 12px 10px;
-          border: 1px solid rgba(0,0,0,0.12);
+          border: 1px solid var(--invitation-border);
           border-radius: 999px;
-          background: rgba(255,255,255,0.7);
-          color: var(--foreground, #1a1a1a);
+          background: color-mix(in srgb, var(--invitation-surface) 70%, transparent);
+          color: var(--foreground);
           font-family: var(--font-body, sans-serif);
           font-size: 12px;
           letter-spacing: 0.03em;
@@ -118,9 +120,9 @@ export default function RSVPSection({ data, guestName }: Props) {
           gap: 6px;
         }
         .attend-btn.active {
-          background: var(--invitation-forest, #868a8a);
-          border-color: var(--invitation-forest, #868a8a);
-          color: #fff;
+          background: var(--invitation-forest);
+          border-color: var(--invitation-forest);
+          color: var(--invitation-cream);
         }
 
         /* Tombol kirim — pill, warna forest, senada dengan
@@ -134,8 +136,8 @@ export default function RSVPSection({ data, guestName }: Props) {
           text-transform: uppercase;
           border: none;
           border-radius: 999px;
-          background: var(--invitation-forest, #868a8a);
-          color: #fff;
+          background: var(--invitation-forest);
+          color: var(--invitation-cream);
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -161,7 +163,7 @@ export default function RSVPSection({ data, guestName }: Props) {
         {/* ── Top separator ── */}
         <motion.div
           className="w-full h-px"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -180,7 +182,7 @@ export default function RSVPSection({ data, guestName }: Props) {
             <h2
               className="italic"
               style={{
-                color: "var(--foreground, #1a1a1a)",
+                color: "var(--foreground)",
                 fontFamily: "var(--font-display, serif)",
                 fontSize: "clamp(2.2rem, 7vw, 3rem)",
                 lineHeight: 1.1,
@@ -205,21 +207,21 @@ export default function RSVPSection({ data, guestName }: Props) {
                 className="mx-auto mb-4 flex items-center justify-center"
                 style={{ width: 52, height: 52 }}
               >
-                <CheckCircle2 size={44} strokeWidth={1.4} color="var(--invitation-forest, #868a8a)" />
+                <CheckCircle2 size={44} strokeWidth={1.4} color="var(--invitation-forest)" />
               </div>
               <h3
                 className="italic mb-2"
                 style={{
                   fontFamily: "var(--font-display, serif)",
                   fontSize: "1.9rem",
-                  color: "var(--foreground, #1a1a1a)",
+                  color: "var(--foreground)",
                 }}
               >
                 Terima Kasih
               </h3>
               <p
                 style={{
-                  color: "var(--invitation-muted, #98988f)",
+                  color: "var(--invitation-muted-text)",
                   fontSize: "0.85rem",
                   lineHeight: 1.6,
                   fontFamily: "var(--font-body, sans-serif)",
@@ -281,7 +283,7 @@ export default function RSVPSection({ data, guestName }: Props) {
                     <label className="rsvp-label">Jumlah Tamu</label>
                     <div className="relative">
                       <div className="flex items-center gap-2 mb-0">
-                        <Users size={14} style={{ color: "var(--invitation-muted, #98988f)", flexShrink: 0 }} />
+                        <Users size={14} style={{ color: "var(--invitation-muted-text)", flexShrink: 0 }} />
                         <select
                           value={guests}
                           onChange={(e) => setGuests(e.target.value)}
@@ -325,7 +327,7 @@ export default function RSVPSection({ data, guestName }: Props) {
         {/* ── Bottom separator ── */}
         <motion.div
           className="w-full h-px mt-16"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}

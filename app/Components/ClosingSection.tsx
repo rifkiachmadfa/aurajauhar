@@ -15,7 +15,7 @@ interface Props {
       message: string;
     };
     rsvpWhatsApp: string;
-    akad: { date: string };
+    pengajian: { name: string; date: string };
   };
 }
 
@@ -23,7 +23,7 @@ interface Props {
 // bukan lagi ornamen coretan tangan. ──
 const OrnamentDivider = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 160 4" fill="none" className={className} aria-hidden="true">
-    <line x1="0" y1="2" x2="160" y2="2" stroke="rgba(255,255,255,0.75)" strokeWidth="1" />
+    <line x1="0" y1="2" x2="160" y2="2" stroke="color-mix(in srgb, var(--invitation-cream) 75%, transparent)" strokeWidth="1" />
   </svg>
 );
 
@@ -56,7 +56,7 @@ export default function ClosingSection({ data }: Props) {
           mengisi hampir seluruh layar dengan margin tipis di bawah,
           sudut bawah membulat penuh, dan shadow yang sama. ── */}
       <div className="absolute inset-0 pb-10 sm:pb-14">
-        <div className="relative h-full w-full overflow-hidden rounded-b-[9999px] shadow-[0_24px_60px_-16px_rgba(20,16,10,0.55)]">
+        <div className="relative h-full w-full overflow-hidden rounded-b-[9999px] [box-shadow:0_24px_60px_-16px_var(--invitation-shadow-strong)]">
           <Image
             src={data.coupleImage}
             alt={`${data.bride.name} & ${data.groom.name}`}
@@ -67,7 +67,7 @@ export default function ClosingSection({ data }: Props) {
 
           {/* Gradient veil — sama treatment-nya dengan HeroSection,
               gelap di atas & bawah untuk keterbacaan teks. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/45 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-invitation-forest-deep/80 via-invitation-forest-deep/10 to-invitation-forest-deep/45 pointer-events-none" />
 
           {/* ── Kicker di bagian atas frame ── */}
           <motion.div
@@ -78,7 +78,7 @@ export default function ClosingSection({ data }: Props) {
             className="absolute top-9 sm:top-10 inset-x-6 z-20 flex justify-center"
           >
             <p
-              className="text-[10px] tracking-[0.5em] uppercase text-white/85"
+              className="text-[10px] tracking-[0.5em] uppercase text-invitation-cream/85"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
               Penutup
@@ -99,7 +99,7 @@ export default function ClosingSection({ data }: Props) {
                 variants={fadeUp}
                 className="italic max-w-xs mx-auto mb-1"
                 style={{
-                  color: "rgba(255,255,255,0.92)",
+                  color: "color-mix(in srgb, var(--invitation-cream) 92%, transparent)",
                   fontFamily: "var(--font-display, serif)",
                   fontSize: "clamp(1rem, 4vw, 1.2rem)",
                   lineHeight: 1.6,
@@ -111,7 +111,7 @@ export default function ClosingSection({ data }: Props) {
             {data.closing.quoteSource && (
               <motion.p
                 variants={fadeUp}
-                className="text-[10px] tracking-[0.35em] uppercase text-white/55 mb-5"
+                className="text-[10px] tracking-[0.35em] uppercase text-invitation-cream/55 mb-5"
                 style={{ fontFamily: "var(--font-body, sans-serif)" }}
               >
                 {data.closing.quoteSource}
@@ -120,7 +120,7 @@ export default function ClosingSection({ data }: Props) {
 
             <motion.p
               variants={fadeUp}
-              className="text-[10px] tracking-[0.45em] uppercase text-white/80 mb-3"
+              className="text-[10px] tracking-[0.45em] uppercase text-invitation-cream/80 mb-3"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
               Dengan Penuh Cinta
@@ -130,10 +130,10 @@ export default function ClosingSection({ data }: Props) {
               variants={fadeUp}
               className="italic leading-[1.05] break-words"
               style={{
-                color: "#fff",
+                color: "var(--invitation-cream)",
                 fontFamily: "var(--font-display, serif)",
                 fontSize: "clamp(2.6rem, 13vw, 4rem)",
-                textShadow: "0 4px 24px rgba(0,0,0,0.35)",
+                textShadow: "0 4px 24px color-mix(in srgb, var(--invitation-forest-deep) 35%, transparent)",
               }}
             >
               {data.bride.name}
@@ -147,15 +147,15 @@ export default function ClosingSection({ data }: Props) {
 
             <motion.p
               variants={fadeUp}
-              className="text-sm sm:text-base font-semibold tracking-wide text-white mb-4"
+              className="text-sm sm:text-base font-semibold tracking-wide text-invitation-cream mb-4"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
-              {data.akad.date}
+              {data.pengajian.name} · {data.pengajian.date}
             </motion.p>
 
             <motion.p
               variants={fadeUp}
-              className="italic text-sm sm:text-base tracking-wide text-white/90 max-w-[280px] mx-auto leading-relaxed"
+              className="italic text-sm sm:text-base tracking-wide text-invitation-cream/90 max-w-[280px] mx-auto leading-relaxed"
               style={{ fontFamily: "var(--font-display, serif)" }}
             >
               {data.closing.message}
@@ -166,7 +166,7 @@ export default function ClosingSection({ data }: Props) {
                 className="w-1.5 h-1.5 rounded-full inline-block"
                 style={{ background: "var(--invitation-gold-soft)" }}
               />
-              <span className="w-1.5 h-1.5 rounded-full inline-block bg-white/60" />
+              <span className="w-1.5 h-1.5 rounded-full inline-block bg-invitation-cream/60" />
               <span
                 className="w-1.5 h-1.5 rounded-full inline-block"
                 style={{ background: "var(--invitation-gold-soft)" }}

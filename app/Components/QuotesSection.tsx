@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { weddingData } from "../../config/weddingData";
 
-const ARABIC =
-  "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً";
-
-const INDONESIAN =
-  "\u201cDan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.\u201d";
+const { quranQuote, bride, groom } = weddingData;
+const ARABIC = quranQuote.arabic;
+const INDONESIAN = `\u201c${quranQuote.translation}\u201d`;
 
 interface Props {
   // Diisi dari server (lihat lib/getKaroselImages.ts) — array path publik
@@ -18,11 +17,11 @@ interface Props {
 
 // ── Diselaraskan dengan HeroSection ──
 // HeroSection pakai divider berupa satu garis tipis (hairline). Dipakai
-// ulang di sini, tapi warnanya sekarang mengikuti tema abu-abu/graphite
-// terkini (var(--invitation-muted)), bukan lagi hijau tua hardcoded.
+// ulang di sini, tapi warnanya mengikuti token tema
+// (var(--invitation-muted)).
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -46,9 +45,9 @@ const CoupleAvatar = ({
   <div
     className="relative w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden"
     style={{
-      border: "3px solid var(--invitation-gold, #b0b0aa)",
+      border: "3px solid var(--invitation-gold)",
       boxShadow:
-        "0 0 0 4px rgba(0,0,0,0.03), 0 10px 24px -10px rgba(20,20,20,0.18)",
+        "0 0 0 4px color-mix(in srgb, var(--invitation-forest) 3%, transparent), 0 10px 24px -10px color-mix(in srgb, var(--invitation-forest) 18%, transparent)",
     }}
   >
     <Image
@@ -78,14 +77,14 @@ const PhotoCarousel = ({ images }: { images: string[] }) => {
         className="pointer-events-none absolute inset-y-0 left-0 w-10 md:w-16 z-10"
         style={{
           background:
-            "linear-gradient(to right, var(--invitation-bg, #f2f2f0), transparent)",
+            "linear-gradient(to right, var(--invitation-bg), transparent)",
         }}
       />
       <div
         className="pointer-events-none absolute inset-y-0 right-0 w-10 md:w-16 z-10"
         style={{
           background:
-            "linear-gradient(to left, var(--invitation-bg, #f2f2f0), transparent)",
+            "linear-gradient(to left, var(--invitation-bg), transparent)",
         }}
       />
 
@@ -99,8 +98,8 @@ const PhotoCarousel = ({ images }: { images: string[] }) => {
             key={`${src}-${i}`}
             className="relative shrink-0 w-32 h-44 md:w-40 md:h-52 rounded-2xl overflow-hidden"
             style={{
-              border: "2px solid var(--invitation-gold, #b0b0aa)",
-              boxShadow: "0 10px 24px -12px rgba(20,20,20,0.2)",
+              border: "2px solid var(--invitation-gold)",
+              boxShadow: "0 10px 24px -12px color-mix(in srgb, var(--invitation-forest) 20%, transparent)",
             }}
           >
             <Image
@@ -233,12 +232,12 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
            atas latar vignette cream, senada dengan gaya overlay teks di
            HeroSection tapi versi terang, bukan lagi kaca gelap. ── */
         .quote-card {
-          background: rgba(255,255,255,0.65);
-          border: 1px solid rgba(0,0,0,0.06);
+          background: color-mix(in srgb, var(--invitation-surface) 65%, transparent);
+          border: 1px solid var(--invitation-border);
           border-radius: 28px;
           position: relative;
           backdrop-filter: blur(8px);
-          box-shadow: 0 24px 60px -24px rgba(20,20,20,0.14);
+          box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--invitation-forest) 14%, transparent);
         }
 
         .cursor-blink::after {
@@ -246,7 +245,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
           display: inline-block;
           margin-left: 2px;
           animation: blink 0.7s step-start infinite;
-          color: var(--foreground, #1a1a1a);
+          color: var(--foreground);
         }
         @keyframes blink { 50% { opacity: 0; } }
 
@@ -289,7 +288,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
           font-style: italic;
           font-size: 16rem;
           line-height: 1;
-          color: rgba(0,0,0,0.05);
+          color: color-mix(in srgb, var(--invitation-forest) 5%, transparent);
           user-select: none;
           pointer-events: none;
         }
@@ -318,13 +317,13 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
           {showPhotos && (
             <div key={`photos-${phase === "idle" ? "reset" : "show"}`} className="flex items-center justify-center gap-6 mb-10 relative z-20">
               <div className="photo-left">
-                <CoupleAvatar src="/ABY01518.jpg.jpeg" alt="Wanita" />
+                <CoupleAvatar src={bride.photo} alt={bride.name} />
               </div>
 
               <div
                 className="fade-up text-2xl italic"
                 style={{
-                  color: "var(--invitation-gold, #b0b0aa)",
+                  color: "var(--invitation-sage)",
                   fontFamily: "var(--font-display, serif)",
                 }}
               >
@@ -332,7 +331,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
               </div>
 
               <div className="photo-right">
-                <CoupleAvatar src="/ABY01510.jpg.jpeg" alt="Pria" />
+                <CoupleAvatar src={groom.photo} alt={groom.name} />
               </div>
             </div>
           )}
@@ -346,7 +345,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
               dir="rtl"
               lang="ar"
               style={{
-                color: "var(--foreground, #1a1a1a)",
+                color: "var(--foreground)",
                 fontFamily: "var(--font-amiri, serif)",
                 fontWeight: 400,
               }}
@@ -358,12 +357,12 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
               <div className="dot-div mb-8">
                 <div
                   className="h-px w-10 q-divider-grow"
-                  style={{ background: "var(--invitation-muted, #98988f)" }}
+                  style={{ background: "var(--invitation-muted)" }}
                 />
-                <span style={{ background: "var(--invitation-gold, #b0b0aa)" }} />
+                <span style={{ background: "var(--invitation-gold)" }} />
                 <div
                   className="h-px w-10 q-divider-grow"
-                  style={{ background: "var(--invitation-muted, #98988f)" }}
+                  style={{ background: "var(--invitation-muted)" }}
                 />
               </div>
             )}
@@ -373,7 +372,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
                 isTypingIndo ? "cursor-blink" : ""
               }`}
               style={{
-                color: "var(--invitation-muted, #98988f)",
+                color: "var(--invitation-muted-text)",
                 fontFamily: "var(--font-body, sans-serif)",
                 fontWeight: 300,
               }}
@@ -385,7 +384,7 @@ export default function QuotesSection({ carouselImages = [] }: Props) {
               <div className="fade-up flex flex-col items-center gap-3">
                 <OrnamentDivider className="w-20 h-1" />
                 <p className="text-kicker text-[10px] uppercase">
-                  QS. Ar-Rum : 21
+                  {quranQuote.source}
                 </p>
               </div>
             )}

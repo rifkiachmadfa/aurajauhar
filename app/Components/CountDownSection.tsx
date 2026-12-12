@@ -27,11 +27,11 @@ function calcTimeLeft(target: string): TimeLeft {
 }
 
 // ── Diselaraskan dengan HeroSection / QuotesSection ──
-// Divider hairline tipis, warnanya ikut token abu-abu/graphite terkini
-// (bukan lagi garis gelombang gold hardcoded).
+// Divider hairline tipis, warnanya ikut token tema
+// di globals.css.
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -68,12 +68,12 @@ export default function CountdownSection({ targetDate }: Props) {
            senada dengan .quote-card di QuotesSection: bukan lagi kotak
            marker bertepi tebal ala scrapbook. ── */
         .cd-box {
-          background: rgba(255,255,255,0.65);
-          border: 1px solid rgba(0,0,0,0.06);
+          background: color-mix(in srgb, var(--invitation-surface) 65%, transparent);
+          border: 1px solid var(--invitation-border);
           border-radius: 20px;
           position: relative;
           backdrop-filter: blur(8px);
-          box-shadow: 0 16px 36px -18px rgba(20,20,20,0.16);
+          box-shadow: 0 16px 36px -18px color-mix(in srgb, var(--invitation-forest) 16%, transparent);
           padding: 22px 8px 16px;
           text-align: center;
         }
@@ -106,7 +106,7 @@ export default function CountdownSection({ targetDate }: Props) {
         {/* ── Top separator ── */}
         <motion.div
           className="w-full h-px"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -127,7 +127,7 @@ export default function CountdownSection({ targetDate }: Props) {
             <h2
               className="italic"
               style={{
-                color: "var(--foreground, #1a1a1a)",
+                color: "var(--foreground)",
                 fontFamily: "var(--font-display, serif)",
                 fontSize: "clamp(2.2rem, 7vw, 3rem)",
                 lineHeight: 1.1,
@@ -140,12 +140,12 @@ export default function CountdownSection({ targetDate }: Props) {
             <div className="dot-div mt-5">
               <div
                 className="h-px w-10"
-                style={{ background: "var(--invitation-muted, #98988f)" }}
+                style={{ background: "var(--invitation-muted)" }}
               />
-              <span style={{ background: "var(--invitation-gold, #b0b0aa)" }} />
+              <span style={{ background: "var(--invitation-gold)" }} />
               <div
                 className="h-px w-10"
-                style={{ background: "var(--invitation-muted, #98988f)" }}
+                style={{ background: "var(--invitation-muted)" }}
               />
             </div>
           </motion.div>
@@ -175,7 +175,7 @@ export default function CountdownSection({ targetDate }: Props) {
                     style={{
                       fontFamily: "var(--font-display, serif)",
                       fontSize: "clamp(1.9rem, 8vw, 2.6rem)",
-                      color: "var(--foreground, #1a1a1a)",
+                      color: "var(--foreground)",
                       lineHeight: 1,
                     }}
                   >
@@ -202,7 +202,7 @@ export default function CountdownSection({ targetDate }: Props) {
                       transform: "translateY(-50%)",
                       fontFamily: "var(--font-display, serif)",
                       fontSize: "1.6rem",
-                      color: "var(--invitation-muted, #98988f)",
+                      color: "var(--invitation-muted-text)",
                       lineHeight: 1,
                     }}
                   >
@@ -227,7 +227,7 @@ export default function CountdownSection({ targetDate }: Props) {
         {/* ── Bottom separator ── */}
         <motion.div
           className="w-full h-px mt-16"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}

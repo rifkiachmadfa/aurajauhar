@@ -1,121 +1,146 @@
 import heroImage from "../public/bg.jpeg";
 import coupleImage from "../public/bg.jpeg";
 
-export const weddingData = {
-    groom: {
-      name: "Rakha",
-      fullName: "Rakhasela Syam Kautsar",
-      photo: "/ABY01510.jpg.jpeg",
-      father: "Udi Syamhudi (alm.)",
-      mother: "Eri Khaeriah",
-      instagram : ""
-    },
-    bride: {
-      name: "Ahel",
-      fullName: "Racheel Syifa Muthmainnah",
-      photo: "/ABY01518.jpg.jpeg",
-      father: "Tantan Suwita",
-      mother: "Tri Wahyuningsih",
-      instagram : ""
-    },
-    heroImage: heroImage,
-    coupleImage: coupleImage,
-    weddingDate: "2026-09-27T08:00:00",
-    heroGallery: [
-      "/bg.jpeg",
-      "/2.jpeg",
-    ],
+// Sumber tunggal data pernikahan. Field yang belum diberikan klien dibiarkan
+// kosong: section/elemen terkait otomatis disembunyikan, jangan diisi dummy.
 
-    // ── Sesi 1: Akad Nikah ──
-    akad: {
-      day: "Minggu",
-      date: "27 September 2026",
-      time: "08.00 – 11.00 WIB",
-      venue: "Rumah Kayu Bandung",
-      address: "Jl. Ciwaregu No.3-B, Sukamaju, Kec. Cibeunying Kidul, Kota Bandung, Jawa Barat 40121",
-    },
+interface Person {
+  name: string;
+  fullName: string;
+  photo: string;
+  father?: string;
+  mother: string;
+  birthOrder: string;
+  instagram: string;
+}
 
-    // ── Sesi 2: Resepsi — hari & lokasi sama dengan Akad, hanya beda
-    // jam mulai/selesai (jeda 30 menit setelah akad selesai). ──
-resepsi: {
-  day: "Minggu",
-  date: "27 September 2026",
-  time: "11.30 – 14.30 WIB",
-  venue: "Rumah Kayu",
-  address: "Jl. Ciwaregu No.3-B, Sukamaju, Kec. Cibeunying Kidul, Kota Bandung, Jawa Barat 40121",
+interface EventDetail {
+  name: string;
+  day: string;
+  date: string;
+  hijriDate?: string;
+  time?: string;
+  venue?: string;
+  address?: string;
+  image?: string;
+}
+
+interface Milestone {
+  year: string;
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const groom: Person = {
+  name: "Jauhar",
+  fullName: "M. Jauhar Ismeth A",
+  photo: "/ABY01510.jpg.jpeg", // TODO: ganti dengan foto Jauhar
+  mother: "Eti Rosmawati Noor",
+  birthOrder: "Anak ke-4 dari 4 bersaudara",
+  instagram: "",
+};
+
+const bride: Person = {
+  name: "Aura",
+  fullName: "Aura Septiara Putri",
+  photo: "/ABY01518.jpg.jpeg", // TODO: ganti dengan foto Aura
+  father: "Fatahillah Zulkarnaen",
+  mother: "Sri Maryati",
+  birthOrder: "Anak ke-2 dari 3 bersaudara",
+  instagram: "",
+};
+
+// ── Acara utama ──
+const pengajian: EventDetail = {
+  name: "Pengajian Pra Nikah",
+  day: "Sabtu",
+  date: "02 Januari 2027",
+  hijriDate: "24 Rajab 1448 H",
+  time: "10.00 – 14.00 WIB",
+  venue: "Jl. Sukamaju Gondangdia Residence 2 Blok N no.10",
+  address: "RT 05 RW 07, Cipadung Kulon, Panyileukan, Bandung.",
+};
+
+// ── Resepsi: jam & lokasi belum diberikan ──
+const resepsi: EventDetail = {
+  name: "Resepsi",
+  day: "Selasa",
+  date: "05 Januari 2027",
   image: "/resepsi.jpeg",
-},
-    googleMapsEmbed:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19393.525956186077!2d107.61076352070998!3d-6.899842706403296!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e7c7ce0fc88b%3A0x5add0e12c1879f3!2sRumah%20Kayu%20Bandung%20Ciwaregu!5e0!3m2!1sid!2sid!4v1789196983409!5m2!1sid!2sid",
-    googleMapsUrl: "https://maps.app.goo.gl/bYbqsr6fJ7heTk9A7",
-    dressCode: {
-      theme: "Earthy Harmony",
-      description:
-        "Kami mengharapkan para tamu hadir dengan busana semi formal bernuansa sage green dan dusty rose, atau warna-warna pastel yang lembut dan elegan.",
-      avoidColors: ["Merah Menyala", "kuning", "ungu"],
-      male: "Kemeja atau jas warna sage green / abu-abu / krem",
-      female: "Kebaya, gaun, atau dress bernuansa sage green / dusty rose / pastel",
-    },
-    gift: {
-      address: `Atas nama Rakha :\nKontrakan Pak Agus, Jalan Cibaduyut Raya Gang Kopsi, RT.1/RW.3, Cibaduyut, Bandung`,
-      contactPerson: "Ibu Siti Rahayu",
-      contactPhone: "0812-3456-7890",
-      bankAccounts: [
-        { bank: "BCA", accountNumber: "3461256293", accountName: "Rakhasela Syam Kautsar" },
-        { bank: "BLU BCA", accountNumber: "005021408774", accountName: "Racheel Syifa Muthmainnah" },
-      ],
-      wishlist: [
-        { name: "Setrika", url: "https://id.shp.ee/2iTBk2Y6" },
-        { name: "Kulkas" },
-        { name: "TV" },
-        { name: "Kasur", url: "https://id.shp.ee/hmsPFAyu" },
-        { name: "Bedcover" },
-        { name: "Mesin Cuci 1 Tabung" },
-      ],
-    },
-    ourStory: {
+};
+
+const ourStory: {
+  kicker: string;
+  title: string;
+  openingQuote?: string;
+  milestones: Milestone[];
+} = {
   kicker: "Cerita Kami",
   title: "Perjalanan Kami",
-  openingQuote: "Bismillahirrahmanirrahim.",
-  milestones: [
-    {
-      year: "2017",
-      title: "Awal Pertemuan",
-      description:
-        "Berawal dari satu kelas dan satu organisasi di masa SMA. Dari rutinitas di OSIS, kami mulai semakin dekat dan mengenal satu sama lain.",
-      image: "/karosel/2.jpeg",
-    },
-    {
-      year: "2017 – 2022",
-      title: "Tumbuh Bersama",
-      description:
-        "Seiring waktu, kami tidak hanya berbagi cerita, tetapi juga banyak hal dalam kehidupan, termasuk beberapa kali membangun usaha dan berjualan bersama. Dari sana, kami belajar untuk saling mendukung, bekerja sama, dan tumbuh bersama.",
-    },
-    {
-      year: "2022",
-      title: "Langkah Serius",
-      description: "Kami mulai serius memikirkan pernikahan.",
-    },
-    {
-      year: "2025",
-      title: "Lamaran",
-      description: "Dua tahun kemudian, langkah itu semakin nyata melalui lamaran.",
-    },
-    {
-      year: "2026",
-      title: "Pernikahan",
-      description:
-        "Setelah perjalanan yang cukup panjang, kami sampai pada satu langkah baru: membangun kehidupan bersama dalam sebuah pernikahan.",
-    },
-  ],
-},
+  milestones: [],
+};
 
-    closing: {
-      quote:
-        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.",
-      quoteSource: "QS. Ar-Rum: 21",
-      message:
-        "Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restu yang diberikan, kami mengucapkan terima kasih yang sebesar-besarnya.",
-    },
-    rsvpWhatsApp: "6281234567890",
-  };
+const dressCode: {
+  theme: string;
+  description: string;
+  colors: { name: string; hex: string }[];
+  avoidColors: string[];
+  male: string;
+  female: string;
+} = {
+  theme: "",
+  description: "",
+  colors: [],
+  avoidColors: [],
+  male: "",
+  female: "",
+};
+
+const gift: {
+  address: string;
+  contactPerson: string;
+  contactPhone: string;
+  bankAccounts: { bank: string; accountNumber: string; accountName: string }[];
+  wishlist: { name: string; url?: string }[];
+} = {
+  address: "",
+  contactPerson: "",
+  contactPhone: "",
+  bankAccounts: [],
+  wishlist: [],
+};
+
+export const weddingData = {
+  groom,
+  bride,
+  heroImage,
+  coupleImage,
+  // Target hitung mundur: 02 Januari 2027, 10.00 WIB (UTC+7)
+  weddingDate: "2027-01-02T10:00:00+07:00",
+  heroGallery: [ "/AURAJAUHAR-37 (2).jpg.jpeg", "/AURAJAUHAR-8.jpg (1).jpeg", "/AURAJAUHAR-40 (1).jpg.jpeg"],
+  pengajian,
+  resepsi,
+  googleMapsEmbed:
+    "https://www.google.com/maps?q=Gondangdia+Residence+2,+Jl.+Sukamaju,+Cipadung+Kulon,+Panyileukan,+Bandung&output=embed",
+  googleMapsUrl: "https://maps.app.goo.gl/QiGit27fY7fD7pmT6?g_st=ac",
+  // Gambar preview link / lampiran WhatsApp (URL absolut). Kosong = tanpa gambar.
+  shareImage: "",
+  quranQuote: {
+    arabic:
+      "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ وَلَئِن كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ",
+    translation:
+      "Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu. Tetapi jika kamu mengingkari (nikmat-Ku), maka pasti azab-Ku sangat berat.",
+    source: "QS. Ibrahim: 7",
+  },
+  dressCode,
+  gift,
+  ourStory,
+  closing: {
+    quote: "",
+    quoteSource: "",
+    message:
+      "Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Atas kehadiran dan doa restu yang diberikan, kami mengucapkan terima kasih yang sebesar-besarnya.",
+  },
+  rsvpWhatsApp: "",
+};

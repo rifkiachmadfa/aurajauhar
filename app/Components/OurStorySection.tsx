@@ -23,7 +23,7 @@ interface Props {
 
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -58,6 +58,8 @@ const imageIn: Variants = {
 export default function OurStorySection({ data }: Props) {
   const { kicker, title, openingQuote, milestones } = data.ourStory;
 
+  if (milestones.length === 0) return null;
+
   return (
     <>
       <style>{`
@@ -72,7 +74,7 @@ export default function OurStorySection({ data }: Props) {
           top: 6px;
           bottom: 6px;
           width: 1px;
-          background: rgba(0,0,0,0.1);
+          background: var(--invitation-sage-soft);
         }
 
         .story-item {
@@ -89,9 +91,9 @@ export default function OurStorySection({ data }: Props) {
           width: 9px;
           height: 9px;
           border-radius: 50%;
-          background: var(--invitation-forest, #868a8a);
-          border: 2px solid var(--background, #f4f6eb);
-          box-shadow: 0 0 0 1px rgba(0,0,0,0.1);
+          background: var(--invitation-forest);
+          border: 2px solid var(--background);
+          box-shadow: 0 0 0 1px color-mix(in srgb, var(--invitation-forest) 10%, transparent);
         }
 
         .story-year {
@@ -99,14 +101,14 @@ export default function OurStorySection({ data }: Props) {
           font-size: 10px;
           letter-spacing: 0.3em;
           text-transform: uppercase;
-          color: var(--invitation-gold, #b0b0aa);
+          color: var(--invitation-muted-text);
           margin-bottom: 6px;
         }
         .story-title {
           font-family: var(--font-display, serif);
           font-style: italic;
           font-size: 1.3rem;
-          color: var(--foreground, #1a1a1a);
+          color: var(--foreground);
           margin-bottom: 8px;
           line-height: 1.25;
         }
@@ -114,7 +116,7 @@ export default function OurStorySection({ data }: Props) {
           font-family: var(--font-body, sans-serif);
           font-size: 13.5px;
           line-height: 1.75;
-          color: var(--invitation-muted, #98988f);
+          color: var(--invitation-muted-text);
         }
 
         .story-image-wrap {
@@ -124,23 +126,23 @@ export default function OurStorySection({ data }: Props) {
           border-radius: 18px;
           overflow: hidden;
           margin-top: 16px;
-          box-shadow: 0 20px 48px -20px rgba(20,20,20,0.28);
-          border: 1px solid rgba(0,0,0,0.05);
+          box-shadow: 0 20px 48px -20px color-mix(in srgb, var(--invitation-forest) 28%, transparent);
+          border: 1px solid var(--invitation-border);
         }
 
         .story-quote-card {
           text-align: center;
           padding: 32px 20px;
           border-radius: 24px;
-          background: #ffffff;
-          border: 1px solid rgba(0,0,0,0.05);
-          box-shadow: 0 24px 60px -24px rgba(20,20,20,0.14);
+          background: var(--invitation-surface);
+          border: 1px solid var(--invitation-border);
+          box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--invitation-forest) 14%, transparent);
         }
         .story-quote-text {
           font-family: var(--font-display, serif);
           font-style: italic;
           font-size: 1.15rem;
-          color: var(--foreground, #1a1a1a);
+          color: var(--foreground);
         }
 
         .dot-div {
@@ -155,7 +157,7 @@ export default function OurStorySection({ data }: Props) {
         {/* ── Top separator ── */}
         <motion.div
           className="w-full h-px"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: false }}
@@ -175,7 +177,7 @@ export default function OurStorySection({ data }: Props) {
             <h2
               className="italic"
               style={{
-                color: "var(--foreground, #1a1a1a)",
+                color: "var(--foreground)",
                 fontFamily: "var(--font-display, serif)",
                 fontSize: "clamp(2.2rem, 7vw, 3rem)",
                 lineHeight: 1.1,
@@ -185,9 +187,9 @@ export default function OurStorySection({ data }: Props) {
             </h2>
 
             <div className="dot-div mt-5">
-              <div className="h-px w-10" style={{ background: "var(--invitation-muted, #98988f)" }} />
-              <span style={{ background: "var(--invitation-gold, #b0b0aa)" }} />
-              <div className="h-px w-10" style={{ background: "var(--invitation-muted, #98988f)" }} />
+              <div className="h-px w-10" style={{ background: "var(--invitation-muted)" }} />
+              <span style={{ background: "var(--invitation-gold)" }} />
+              <div className="h-px w-10" style={{ background: "var(--invitation-muted)" }} />
             </div>
           </motion.div>
 
@@ -239,7 +241,7 @@ export default function OurStorySection({ data }: Props) {
         {/* ── Bottom separator ── */}
         <motion.div
           className="w-full h-px mt-16"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: false }}

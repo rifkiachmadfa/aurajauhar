@@ -30,15 +30,18 @@ export async function POST(req: NextRequest) {
 
     const invitationUrl = `${baseUrl}/invitation/${guest.slug}`;
 
-    const { groom, bride, akad } = weddingData;
-    const coupleName = `${groom.name} & ${bride.name}`;
+    const { groom, bride, pengajian, resepsi, shareImage } = weddingData;
+    const coupleName = `${bride.name} & ${groom.name}`;
 
     const message =
       `*Assalamu'alaikum Wr. Wb.*\n\n` +
       `Kepada Yth.\n*${guest.name}*\n\n` +
-      `Dengan memohon rahmat dan ridho Allah Subhanahuwata'ala, kami bermaksud mengundang *${guest.name}* untuk menghadiri acara pernikahan kami yang akan dilaksanakan pada:\n\n` +
-      `🗓️ Hari/Tanggal: ${akad.day}, ${akad.date}\n` +
-      `📍 Lokasi: ${akad.venue} (Maps terlampir)\n\n` +
+      `Dengan memohon rahmat dan ridho Allah Subhanahuwata'ala, kami bermaksud mengundang *${guest.name}* untuk menghadiri acara ${pengajian.name} kami yang akan dilaksanakan pada:\n\n` +
+      `🗓️ Hari/Tanggal: ${pengajian.day}, ${pengajian.date} (${pengajian.hijriDate})\n` +
+      `🕙 Waktu: ${pengajian.time}\n` +
+      `📍 Lokasi: ${pengajian.venue}, ${pengajian.address}\n` +
+      `🗺️ Maps: ${weddingData.googleMapsUrl}\n\n` +
+      `Resepsi: ${resepsi.day}, ${resepsi.date}\n\n` +
       `Link undangan digital untuk ${guest.name}:\n` +
       `${invitationUrl}\n\n` +
       `Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\n` +
@@ -105,7 +108,7 @@ export async function POST(req: NextRequest) {
       activeDevice.token,
       phone,
       message,
-      "https://res.cloudinary.com/dzjydhoc7/image/upload/v1789303474/bg_wfd5um.jpg"
+      shareImage || undefined
     );
 
     if (!result.success) {

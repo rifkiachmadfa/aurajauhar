@@ -10,25 +10,27 @@ type Props = {
 };
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL ?? "https://undangandigital-eight.vercel.app";
-
-const OG_IMAGE_URL =
-  "https://res.cloudinary.com/dzjydhoc7/image/upload/v1789303474/bg_wfd5um.jpg";
+  process.env.NEXT_PUBLIC_BASE_URL ??
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
 
   const guest = await prisma.guest.findUnique({ where: { slug } });
 
-  const { groom, bride, akad } = weddingData;
+  const { groom, bride, pengajian, shareImage } = weddingData;
 
-  const coupleTitle = `${groom.name} & ${bride.name}`;
+  const coupleTitle = `${bride.name} & ${groom.name}`;
 
-  const title = `Undangan Pernikahan ${coupleTitle}`;
+  const title = `Undangan ${pengajian.name} ${coupleTitle}`;
+
+  const invitation = `dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara ${pengajian.name} ${coupleTitle} pada ${pengajian.day}, ${pengajian.date} pukul ${pengajian.time}.`;
 
   const description = guest
-    ? `Kepada Yth. ${guest.name}, dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di pernikahan ${coupleTitle} pada ${akad.day}, ${akad.date} di ${akad.venue}.`
-    : `Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di pernikahan ${coupleTitle} pada ${akad.day}, ${akad.date} di ${akad.venue}.`;
+    ? `Kepada Yth. ${guest.name}, ${invitation}`
+    : invitation.charAt(0).toUpperCase() + invitation.slice(1);
 
   const url = `${SITE_URL}/invitation/${slug}`;
 
@@ -40,22 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url,
       siteName: `Undangan ${coupleTitle}`,
-      images: [
-        {
-          url: OG_IMAGE_URL,
-          width: 1080,
-          height: 1080,
-          alt: title,
-        },
-      ],
+      images: shareImage ? [{ url: shareImage, alt: title }] : [],
       type: "website",
       locale: "id_ID",
     },
     twitter: {
-      card: "summary_large_image",
+      card: shareImage ? "summary_large_image" : "summary",
       title,
       description,
-      images: [OG_IMAGE_URL],
+      images: shareImage ? [shareImage] : [],
     },
   };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { weddingData } from "../../config/weddingData";
 
 interface Props {
   guestName: string;
@@ -25,12 +26,12 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
   const handleSealClick = () => {
     if (phase !== "idle") return;
 
-    // Palet earthy yang sama dengan Hero/Event — forest, gold, muted, putih.
+    // Palet earthy yang sama dengan Hero/Event — forest, sage, champagne.
     const colors = [
-      "var(--invitation-forest, #868a8a)",
-      "var(--invitation-gold, #b0b0aa)",
-      "var(--invitation-muted, #98988f)",
-      "#ffffff",
+      "var(--invitation-forest)",
+      "var(--invitation-gold)",
+      "var(--invitation-sage)",
+      "var(--invitation-sage-soft)",
     ];
     const newParticles: Particle[] = Array.from({ length: 18 }, (_, i) => ({
       id: i,
@@ -63,7 +64,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           position: fixed;
           inset: 0;
           z-index: 9999;
-          background: var(--background, #f4f6eb);
+          background: var(--background);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -86,14 +87,14 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           font-size: 10px;
           letter-spacing: 0.4em;
           text-transform: uppercase;
-          color: var(--invitation-muted, #98988f);
+          color: var(--invitation-muted-text);
           margin-bottom: 10px;
         }
         .greeting-name {
           font-family: var(--font-display, serif);
           font-style: italic;
           font-size: clamp(26px, 6vw, 38px);
-          color: var(--foreground, #1a1a1a);
+          color: var(--foreground);
           line-height: 1.15;
         }
         .greeting-dots {
@@ -106,11 +107,11 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
         .greeting-dots .line {
           height: 1px;
           width: 32px;
-          background: var(--invitation-muted, #98988f);
+          background: var(--invitation-muted);
         }
         .greeting-dots .dot {
           width: 4px; height: 4px; border-radius: 50%;
-          background: var(--invitation-gold, #b0b0aa);
+          background: var(--invitation-gold);
         }
 
         /* ── Envelope wrapper ── */
@@ -127,7 +128,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           position: relative;
           width: 100%;
           aspect-ratio: 1.55 / 1;
-          filter: drop-shadow(0 24px 48px rgba(20,20,20,0.16));
+          filter: drop-shadow(0 24px 48px color-mix(in srgb, var(--invitation-forest) 16%, transparent));
           opacity: 0;
           animation: envIn 1s cubic-bezier(0.22,1,0.36,1) 0.15s forwards;
         }
@@ -158,13 +159,13 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           overflow: visible;
         }
 
-        /* Wajah amplop — putih bersih, border tipis, senada dengan .event-card */
+        /* Wajah amplop — ivory, border tipis, senada dengan .event-card */
         .env-face {
           position: absolute;
           inset: 0;
-          background: #ffffff;
+          background: var(--invitation-surface);
           border-radius: 18px;
-          border: 1px solid rgba(0,0,0,0.06);
+          border: 1px solid var(--invitation-border);
         }
 
         /* Garis lipatan — hairline tipis, bukan garis marker tebal */
@@ -175,14 +176,14 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           background:
             linear-gradient(to bottom right,
               transparent calc(50% - 0.5px),
-              rgba(0,0,0,0.06) calc(50% - 0.5px),
-              rgba(0,0,0,0.06) calc(50% + 0.5px),
+              color-mix(in srgb, var(--invitation-forest) 6%, transparent) calc(50% - 0.5px),
+              color-mix(in srgb, var(--invitation-forest) 6%, transparent) calc(50% + 0.5px),
               transparent calc(50% + 0.5px)
             ),
             linear-gradient(to bottom left,
               transparent calc(50% - 0.5px),
-              rgba(0,0,0,0.06) calc(50% - 0.5px),
-              rgba(0,0,0,0.06) calc(50% + 0.5px),
+              color-mix(in srgb, var(--invitation-forest) 6%, transparent) calc(50% - 0.5px),
+              color-mix(in srgb, var(--invitation-forest) 6%, transparent) calc(50% + 0.5px),
               transparent calc(50% + 0.5px)
             );
           border-radius: 18px;
@@ -192,23 +193,23 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           position: absolute;
           bottom: 0; left: 0; right: 0;
           height: 52%;
-          background: #fbfbf8;
+          background: color-mix(in srgb, var(--invitation-sage-soft) 18%, var(--invitation-surface));
           clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
           border-radius: 0 0 18px 18px;
-          border-bottom: 1px solid rgba(0,0,0,0.06);
+          border-bottom: 1px solid var(--invitation-border);
         }
         .env-flap-left {
           position: absolute;
           top:0; left:0; bottom:0;
           width: 52%;
-          background: #fdfdfb;
+          background: color-mix(in srgb, var(--invitation-gold-soft) 22%, var(--invitation-surface));
           clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
         }
         .env-flap-right {
           position: absolute;
           top:0; right:0; bottom:0;
           width: 52%;
-          background: #fdfdfb;
+          background: color-mix(in srgb, var(--invitation-gold-soft) 22%, var(--invitation-surface));
           clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
         }
 
@@ -217,7 +218,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           position: absolute;
           top: 0; left: 0; right: 0;
           height: 54%;
-          background: var(--invitation-forest, #868a8a);
+          background: var(--invitation-forest);
           clip-path: polygon(0% 0%, 50% 100%, 100% 0%);
           transform-origin: top center;
           transform-style: preserve-3d;
@@ -234,7 +235,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           right: 16px;
           width: 34px;
           height: 34px;
-          border: 1px solid rgba(255,255,255,0.5);
+          border: 1px solid color-mix(in srgb, var(--invitation-cream) 50%, transparent);
           border-radius: 50%;
           display: flex;
           align-items: center;
@@ -245,7 +246,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           font-family: var(--font-display, serif);
           font-style: italic;
           font-size: 11px;
-          color: #fff;
+          color: var(--invitation-cream);
           letter-spacing: 0.03em;
         }
 
@@ -261,7 +262,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
         }
         .addr-line {
           height: 1px;
-          background: rgba(0,0,0,0.1);
+          background: color-mix(in srgb, var(--invitation-forest) 10%, transparent);
         }
 
         /* ── Surat di dalam amplop ── */
@@ -271,8 +272,8 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           left: 9%;
           right: 9%;
           height: 86%;
-          background: var(--background, #f4f6eb);
-          border: 1px solid rgba(0,0,0,0.06);
+          background: var(--background);
+          border: 1px solid var(--invitation-border);
           border-radius: 12px;
           z-index: 5;
           transform: translateY(0%);
@@ -290,14 +291,14 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
         .letter-squiggle {
           width: 52%;
           height: 1px;
-          background: var(--invitation-muted, #98988f);
+          background: var(--invitation-muted);
           opacity: 0.5;
         }
         .letter-squiggle.short { width: 34%; }
         .letter-dot {
           width: 5px; height: 5px;
           border-radius: 50%;
-          border: 1px solid var(--invitation-gold, #b0b0aa);
+          border: 1px solid var(--invitation-gold);
         }
 
         /* ── Segel — lingkaran minimal dengan monogram, ganti wax seal kartun ── */
@@ -322,7 +323,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
         .seal-svg {
           width: 60px;
           height: 60px;
-          filter: drop-shadow(0 4px 10px rgba(20,20,20,0.25));
+          filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--invitation-forest) 25%, transparent));
           animation: sealBob 3s ease-in-out infinite;
         }
         @keyframes sealBob {
@@ -341,7 +342,7 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           transform: translate(-50%,-50%);
           width: 60px; height: 60px;
           border-radius: 50%;
-          border: 1px solid var(--invitation-gold, #b0b0aa);
+          border: 1px solid var(--invitation-gold);
           opacity: 0;
           animation: sealRing 2.6s ease-out 1.5s infinite;
         }
@@ -382,11 +383,11 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
           font-size: 11px;
           letter-spacing: 0.3em;
           text-transform: uppercase;
-          color: var(--invitation-muted, #98988f);
+          color: var(--invitation-muted-text);
         }
         .hint-arrow {
           font-size: 13px;
-          color: var(--invitation-gold, #b0b0aa);
+          color: var(--invitation-gold);
           animation: arrowBounce 1s ease-in-out infinite;
         }
         @keyframes arrowBounce {
@@ -455,7 +456,9 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
                 }`}
               >
                 <div className="stamp">
-                  <span className="stamp-inner">R&amp;A</span>
+                  <span className="stamp-inner">
+                    {weddingData.bride.name[0]}&amp;{weddingData.groom.name[0]}
+                  </span>
                 </div>
               </div>
             </div>
@@ -490,14 +493,14 @@ export default function EnvelopeOpener({ guestName, onOpen }: Props) {
 
                 {/* Segel minimalis — lingkaran forest + monogram gold */}
                 <svg className="seal-svg" viewBox="0 0 100 100" fill="none">
-                  <circle cx="50" cy="50" r="42" fill="var(--invitation-forest, #868a8a)" />
-                  <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
+                  <circle cx="50" cy="50" r="42" fill="var(--invitation-forest)" />
+                  <circle cx="50" cy="50" r="36" fill="none" stroke="color-mix(in srgb, var(--invitation-cream) 35%, transparent)" strokeWidth="1" />
                   <text
                     x="50" y="58"
                     textAnchor="middle"
                     fontSize="26"
                     fontStyle="italic"
-                    fill="var(--invitation-gold, #b0b0aa)"
+                    fill="var(--invitation-gold)"
                     style={{ fontFamily: "var(--font-display, serif)" }}
                   >
                     &amp;

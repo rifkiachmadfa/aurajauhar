@@ -62,9 +62,9 @@ const MusicPlayer = forwardRef<MusicPlayerHandle, Props>(({ src }, ref) => {
           width: 44px;
           height: 44px;
           border-radius: 50%;
-          background: #ffffff;
-          border: 1px solid rgba(0,0,0,0.08);
-          box-shadow: 0 8px 24px -8px rgba(20,20,20,0.25);
+          background: var(--invitation-surface);
+          border: 1px solid var(--invitation-border);
+          box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--invitation-forest) 25%, transparent);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -73,7 +73,7 @@ const MusicPlayer = forwardRef<MusicPlayerHandle, Props>(({ src }, ref) => {
         }
         .music-btn:hover {
           transform: scale(1.06);
-          box-shadow: 0 10px 28px -8px rgba(20,20,20,0.32);
+          box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--invitation-forest) 32%, transparent);
         }
         .music-btn:active {
           transform: scale(0.94);
@@ -89,7 +89,7 @@ const MusicPlayer = forwardRef<MusicPlayerHandle, Props>(({ src }, ref) => {
           position: absolute;
           inset: -3px;
           border-radius: 50%;
-          border: 1.5px dashed var(--invitation-gold, #b0b0aa);
+          border: 1.5px dashed var(--invitation-gold);
           opacity: 0.6;
         }
       `}</style>
@@ -104,9 +104,9 @@ const MusicPlayer = forwardRef<MusicPlayerHandle, Props>(({ src }, ref) => {
         >
           {isPlaying && <span className="music-ring" />}
           {isPlaying ? (
-            <Volume2 size={18} style={{ color: "var(--invitation-forest, #868a8a)" }} />
+            <Volume2 size={18} style={{ color: "var(--invitation-forest)" }} />
           ) : (
-            <VolumeX size={18} style={{ color: "var(--invitation-muted, #98988f)" }} />
+            <VolumeX size={18} style={{ color: "var(--invitation-muted-text)" }} />
           )}
         </button>
       )}

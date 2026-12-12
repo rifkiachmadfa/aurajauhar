@@ -16,7 +16,7 @@ interface Props {
     heroGallery?: string[];
     groom: { name: string };
     bride: { name: string };
-    akad: { date: string };
+    pengajian: { name: string; date: string };
   };
 }
 
@@ -42,7 +42,7 @@ const fadeUp: Variants = {
 // the couple's names in the reference design (no ornamental mark).
 const OrnamentDivider = ({ className = "" }: { className?: string }) => (
   <svg viewBox="0 0 160 4" fill="none" className={className} aria-hidden="true">
-    <line x1="0" y1="2" x2="160" y2="2" stroke="rgba(255,255,255,0.75)" strokeWidth="1" />
+    <line x1="0" y1="2" x2="160" y2="2" stroke="color-mix(in srgb, var(--invitation-cream) 75%, transparent)" strokeWidth="1" />
   </svg>
 );
 
@@ -91,7 +91,7 @@ export default function HeroSection({ guestName, data }: Props) {
           rounded frame edge is visible, matching the reference) instead
           of a small photo sitting inside a card. */}
       <div className="absolute inset-0 pb-10 sm:pb-14">
-        <div className="relative h-full w-full overflow-hidden rounded-b-[9999px] shadow-[0_24px_60px_-16px_rgba(20,16,10,0.55)]">
+        <div className="relative h-full w-full overflow-hidden rounded-b-[9999px] [box-shadow:0_24px_60px_-16px_var(--invitation-shadow-strong)]">
           {/* ── Slideshow ── */}
           <AnimatePresence initial={false}>
             <motion.div key={index} className="absolute inset-0">
@@ -131,7 +131,7 @@ export default function HeroSection({ guestName, data }: Props) {
           {/* Gradient veil for legible text at top & bottom — slightly
               lighter through the middle so more of the photo reads
               through, heavier at the very bottom for text contrast. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-black/25 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-invitation-forest-deep/80 via-invitation-forest-deep/5 to-invitation-forest-deep/25 pointer-events-none" />
 
           {/* ── Slide progress dashes (story-style) ── */}
           {slides.length > 1 && (
@@ -140,11 +140,11 @@ export default function HeroSection({ guestName, data }: Props) {
                 <span
                   key={i}
                   className="h-[2px] flex-1 rounded-full overflow-hidden"
-                  style={{ background: "rgba(255,255,255,0.28)" }}
+                  style={{ background: "color-mix(in srgb, var(--invitation-cream) 28%, transparent)" }}
                 >
                   <motion.span
                     className="block h-full w-full origin-left"
-                    style={{ background: "#fff" }}
+                    style={{ background: "var(--invitation-cream)" }}
                     initial={{ scaleX: 0 }}
                     animate={{
                       scaleX: i < index ? 1 : i === index ? 1 : 0,
@@ -168,10 +168,10 @@ export default function HeroSection({ guestName, data }: Props) {
             className="absolute top-9 sm:top-10 inset-x-6 z-20 flex justify-center"
           >
             <p
-              className="text-[10px] tracking-[0.4em] uppercase text-white/85 text-center break-words"
+              className="text-[10px] tracking-[0.4em] uppercase text-invitation-cream/85 text-center break-words"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
-              Kepada Yth. <span className="text-white">{guestName}</span>
+              Kepada Yth. <span className="text-invitation-cream">{guestName}</span>
             </p>
           </motion.div>
 
@@ -184,7 +184,7 @@ export default function HeroSection({ guestName, data }: Props) {
           >
             <motion.p
               variants={fadeUp}
-              className="text-[10px] tracking-[0.45em] uppercase text-white/80 mb-3"
+              className="text-[10px] tracking-[0.45em] uppercase text-invitation-cream/80 mb-3"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
               The Wedding Of
@@ -194,10 +194,10 @@ export default function HeroSection({ guestName, data }: Props) {
               variants={fadeUp}
               className="italic leading-[1.05] break-words"
               style={{
-                color: "#fff",
+                color: "var(--invitation-cream)",
                 fontFamily: "var(--font-display, serif)",
                 fontSize: "clamp(2.6rem, 13vw, 4rem)",
-                textShadow: "0 4px 24px rgba(0,0,0,0.35)",
+                textShadow: "0 4px 24px color-mix(in srgb, var(--invitation-forest-deep) 35%, transparent)",
               }}
             >
               {data.bride.name}
@@ -211,15 +211,15 @@ export default function HeroSection({ guestName, data }: Props) {
 
             <motion.p
               variants={fadeUp}
-              className="text-sm sm:text-base font-semibold tracking-wide text-white mb-4"
+              className="text-sm sm:text-base font-semibold tracking-wide text-invitation-cream mb-4"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
-              {data.akad.date}
+              {data.pengajian.name} · {data.pengajian.date}
             </motion.p>
 
             <motion.p
               variants={fadeUp}
-              className="text-sm sm:text-base font-semibold tracking-wide text-white/90 max-w-[280px] mx-auto leading-relaxed"
+              className="text-sm sm:text-base font-semibold tracking-wide text-invitation-cream/90 max-w-[280px] mx-auto leading-relaxed"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
               Kami berharap Anda menjadi bagian dari hari istimewa kami
@@ -234,14 +234,14 @@ export default function HeroSection({ guestName, data }: Props) {
             onClick={handleScrollDown}
             whileTap={{ scale: 0.92 }}
             aria-label="Gulir untuk melihat undangan selengkapnya"
-            className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-20 w-10 h-10 rounded-full border border-white/40 bg-white/10 backdrop-blur-sm flex items-center justify-center cursor-pointer"
+            className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 z-20 w-10 h-10 rounded-full border border-invitation-cream/40 bg-invitation-cream/10 backdrop-blur-sm flex items-center justify-center cursor-pointer"
           >
             <motion.span
               animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
               className="flex"
             >
-              <ChevronDown size={16} strokeWidth={1.5} color="#fff" />
+              <ChevronDown size={16} strokeWidth={1.5} color="var(--invitation-cream)" />
             </motion.span>
           </motion.button>
         </div>

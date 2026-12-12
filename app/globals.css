@@ -5,9 +5,19 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-invitation-forest: var(--invitation-forest);
+  --color-invitation-forest-deep: var(--invitation-forest-deep);
+  --color-invitation-sage: var(--invitation-sage);
+  --color-invitation-sage-soft: var(--invitation-sage-soft);
+  --color-invitation-cream: var(--invitation-cream);
+  --color-invitation-bg: var(--invitation-bg);
+  --color-invitation-gold: var(--invitation-gold);
+  --color-invitation-gold-soft: var(--invitation-gold-soft);
+  --color-invitation-muted: var(--invitation-muted);
+  --color-invitation-text: var(--invitation-text);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -49,86 +59,86 @@
 }
 
 :root {
-  /* ── Invitation theme tokens ──────────────────────────────────────
-     Single source of truth for the wedding invitation's minimalist,
-     elegant grey art direction (hero, envelope opener, every section).
-     Namespaced with `invitation-` so section components share one
-     consistent palette instead of each re-declaring its own :root
-     override. Palette: soft grey paper, graphite ink, muted silver
-     accents — a quiet, refined monochrome look. */
---invitation-cream: #fafafa;
---invitation-bg: #f2f2f0;
---invitation-forest: #868a8a;
---invitation-gold: #b0b0aa;
---invitation-gold-soft: #e2e2de;
---invitation-muted: #98988f;  
+  /* ── Invitation theme: Elegant Botanical — Sage & Deep Forest Green ──
+     Single source of truth for the invitation palette. */
+  --invitation-forest: #244b3b;
+  --invitation-forest-deep: #10241c; /* photo veils and deep shadows */
+  --invitation-sage: #78947c;
+  --invitation-sage-soft: #b8c7ae;
+  --invitation-cream: #f5f3e9;
+  --invitation-bg: #f5f3e9;
+  --invitation-gold: #d6c6a5; /* decorative only: too light for text */
+  --invitation-gold-soft: #e9dfc9;
+  --invitation-muted: #788477; /* hairlines, icons, large text */
+  --invitation-muted-text: #5c675b; /* small secondary text (AA) */
+  --invitation-text: #494a3f;
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --invitation-surface: #fcfbf6;
+  --invitation-border: rgb(120 148 124 / 0.28);
+  --invitation-shadow: rgb(36 75 59 / 0.16);
+  --invitation-shadow-strong: rgb(16 36 28 / 0.55);
+
+  --background: var(--invitation-cream);
+  --foreground: var(--invitation-text);
+  --card: var(--invitation-surface);
+  --card-foreground: var(--invitation-text);
+  --popover: var(--invitation-surface);
+  --popover-foreground: var(--invitation-text);
+  --primary: var(--invitation-forest);
+  --primary-foreground: var(--invitation-cream);
+  --secondary: var(--invitation-gold-soft);
+  --secondary-foreground: var(--invitation-forest);
+  --muted: #ecece0;
+  --muted-foreground: var(--invitation-muted-text);
+  --accent: #e3e8da;
+  --accent-foreground: var(--invitation-forest);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --border: var(--invitation-border);
+  --input: rgb(120 148 124 / 0.4);
+  --ring: var(--invitation-sage);
+  --chart-1: var(--invitation-sage-soft);
+  --chart-2: var(--invitation-sage);
+  --chart-3: var(--invitation-forest);
+  --chart-4: var(--invitation-gold);
+  --chart-5: var(--invitation-text);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: var(--invitation-cream);
+  --sidebar-foreground: var(--invitation-text);
+  --sidebar-primary: var(--invitation-forest);
+  --sidebar-primary-foreground: var(--invitation-cream);
+  --sidebar-accent: #e3e8da;
+  --sidebar-accent-foreground: var(--invitation-forest);
+  --sidebar-border: var(--invitation-border);
+  --sidebar-ring: var(--invitation-sage);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: #16261f;
+  --foreground: var(--invitation-cream);
+  --card: #1d3329;
+  --card-foreground: var(--invitation-cream);
+  --popover: #1d3329;
+  --popover-foreground: var(--invitation-cream);
+  --primary: var(--invitation-sage-soft);
+  --primary-foreground: #16261f;
+  --secondary: var(--invitation-forest);
+  --secondary-foreground: var(--invitation-cream);
+  --muted: var(--invitation-forest);
+  --muted-foreground: var(--invitation-sage-soft);
+  --accent: var(--invitation-forest);
+  --accent-foreground: var(--invitation-cream);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --border: rgb(184 199 174 / 0.18);
+  --input: rgb(184 199 174 / 0.24);
+  --ring: var(--invitation-sage);
+  --sidebar: #1d3329;
+  --sidebar-foreground: var(--invitation-cream);
+  --sidebar-primary: var(--invitation-sage-soft);
+  --sidebar-primary-foreground: #16261f;
+  --sidebar-accent: var(--invitation-forest);
+  --sidebar-accent-foreground: var(--invitation-cream);
+  --sidebar-border: rgb(184 199 174 / 0.18);
+  --sidebar-ring: var(--invitation-sage);
 }
 
 @layer base {
@@ -154,18 +164,16 @@
   .text-kicker {
     font-family: var(--font-body, sans-serif);
     letter-spacing: 0.42em;
-    color: var(--invitation-muted);
+    color: var(--invitation-muted-text);
   }
 
-  /* Soft radial vignette background for full-bleed hero-style
-     sections — an ivory paper glow instead of the earlier graph-paper
-     grid texture, driven purely by CSS (no image asset, no JS). */
-.bg-luxury-vignette {
-  background-color: var(--invitation-bg);
-  background-image: radial-gradient(
-    ellipse 80% 60% at 50% 20%,
-    var(--invitation-cream) 0%,
-    var(--invitation-bg) 70%
-  );
-}
+  /* Warm ivory glow fading into soft sage, for full-width sections. */
+  .bg-luxury-vignette {
+    background-color: var(--invitation-bg);
+    background-image: radial-gradient(
+      ellipse 80% 60% at 50% 20%,
+      var(--invitation-cream) 0%,
+      color-mix(in srgb, var(--invitation-sage-soft) 22%, var(--invitation-bg)) 100%
+    );
+  }
 }

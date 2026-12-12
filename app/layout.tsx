@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Amiri, Cormorant_Garamond, Nunito } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { weddingData } from "@/config/weddingData";
 
 // Elegant display serif for names, headings and accents — replaces the
 // earlier casual "Caveat" handwriting font, which read as a whiteboard
@@ -29,35 +30,30 @@ const amiri = Amiri({
   weight: ["400", "700"],
 });
 
-const siteUrl = "https://weddinginvnana.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+
+const { bride, groom, pengajian } = weddingData;
+const coupleName = `${bride.name} & ${groom.name}`;
+const siteTitle = `Undangan ${pengajian.name} ${coupleName}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Undangan Pernikahan",
+    default: siteTitle,
     template: "%s | Undangan",
   },
-  description:
-    "Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menyaksikan momen sakral pernikahan Khaharani & Yono.",
-  keywords: ["undangan pernikahan", "wedding invitation", "Khaharani", "Yono", "undangan digital"],
-  authors: [{ name: "Khaharani & Yono" }],
+  description: `Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di acara ${pengajian.name} ${coupleName}.`,
+  keywords: ["undangan pengajian pra nikah", "undangan pernikahan", bride.name, groom.name],
+  authors: [{ name: coupleName }],
   category: "wedding invitation",
   robots: { index: false, follow: false },
   openGraph: {
-    title: "Undangan Pernikahan",
-    description: "Minggu, 16 Agustus 2026 — Bandung, Jawa Barat",
+    title: siteTitle,
+    description: `${pengajian.day}, ${pengajian.date} — Bandung, Jawa Barat`,
     url: siteUrl,
-    siteName: "Undangan Pernikahan",
+    siteName: siteTitle,
     type: "website",
     locale: "id_ID",
-    images: [
-      {
-        url: "https://res.cloudinary.com/dzjydhoc7/image/upload/v1784378310/couple_rwujja.png",
-        width: 1200,
-        height: 630,
-        alt: "Khaharani & Yono",
-      },
-    ],
   },
 };
 
@@ -65,7 +61,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#f7f2e6",
+  themeColor: "#f5f3e9",
 };
 
 export default function RootLayout({

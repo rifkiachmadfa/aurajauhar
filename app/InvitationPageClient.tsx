@@ -39,7 +39,7 @@ export default function InvitationContent({
   };
 
   return (
-    <main className="min-h-screen bg-[#f4f6eb] overflow-x-hidden">
+    <main className="min-h-screen bg-invitation-cream overflow-x-hidden">
       {!opened && <EnvelopeOpener guestName={guestName} onOpen={handleEnvelopeOpen} />}
 
       <MusicPlayer ref={musicRef} src="/music/wedding-song.mp3" />

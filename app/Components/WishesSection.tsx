@@ -29,15 +29,15 @@ const ATTENDANCE_OPTIONS = [
 ];
 
 const ATTENDANCE_LABEL: Record<string, { label: string; color: string }> = {
-  hadir: { label: "Hadir", color: "var(--invitation-forest, #868a8a)" },
-  tidak_hadir: { label: "Tidak Hadir", color: "#b98a8a" },
-  mungkin: { label: "Mungkin Hadir", color: "var(--invitation-gold, #b0b0aa)" },
+  hadir: { label: "Hadir", color: "var(--invitation-forest)" },
+  tidak_hadir: { label: "Tidak Hadir", color: "var(--invitation-muted-text)" },
+  mungkin: { label: "Mungkin Hadir", color: "var(--invitation-text)" },
 };
 
 // ── Diselaraskan dengan HeroSection / QuotesSection / EventSection / RSVPSection ──
 const OrnamentDivider = ({
   className = "",
-  color = "var(--invitation-muted, #98988f)",
+  color = "var(--invitation-muted)",
 }: {
   className?: string;
   color?: string;
@@ -49,9 +49,9 @@ const OrnamentDivider = ({
 
 const DotDivider = () => (
   <div className="dot-div">
-    <div className="h-px w-10" style={{ background: "var(--invitation-muted, #98988f)" }} />
-    <span style={{ background: "var(--invitation-gold, #b0b0aa)" }} />
-    <div className="h-px w-10" style={{ background: "var(--invitation-muted, #98988f)" }} />
+    <div className="h-px w-10" style={{ background: "var(--invitation-muted)" }} />
+    <span style={{ background: "var(--invitation-gold)" }} />
+    <div className="h-px w-10" style={{ background: "var(--invitation-muted)" }} />
   </div>
 );
 
@@ -126,10 +126,10 @@ export default function WishesSection({ guestName }: Props) {
   const inputStyle = {
     width: "100%",
     padding: "12px 14px",
-    background: "rgba(255,255,255,0.7)",
-    border: "1px solid rgba(0,0,0,0.12)",
+    background: "color-mix(in srgb, var(--invitation-surface) 70%, transparent)",
+    border: "1px solid var(--invitation-border)",
     borderRadius: 10,
-    color: "var(--foreground, #1a1a1a)",
+    color: "var(--foreground)",
     fontSize: "0.9rem",
     fontFamily: "var(--font-body, sans-serif)",
     outline: "none",
@@ -144,18 +144,18 @@ export default function WishesSection({ guestName }: Props) {
            / event-card / rsvp-card, bukan lagi scrapbook dengan tape,
            bracket sudut, dan garis putus-putus. ── */
         .wsh-panel {
-          background: rgba(255,255,255,0.65);
-          border: 1px solid rgba(0,0,0,0.06);
+          background: color-mix(in srgb, var(--invitation-surface) 65%, transparent);
+          border: 1px solid var(--invitation-border);
           border-radius: 28px;
           backdrop-filter: blur(8px);
-          box-shadow: 0 24px 60px -24px rgba(20,20,20,0.14);
+          box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--invitation-forest) 14%, transparent);
           padding: 28px 22px 24px;
           position: relative;
         }
 
         .wsh-label {
           display: block;
-          color: var(--invitation-muted, #98988f);
+          color: var(--invitation-muted-text);
           font-size: 10px;
           letter-spacing: 0.3em;
           text-transform: uppercase;
@@ -164,19 +164,19 @@ export default function WishesSection({ guestName }: Props) {
         }
 
         .wsh-input:focus {
-          border-color: var(--invitation-forest, #868a8a) !important;
-          box-shadow: 0 0 0 3px rgba(134,138,138,0.12) !important;
+          border-color: var(--invitation-forest) !important;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--invitation-forest) 14%, transparent) !important;
         }
-        .wsh-input::placeholder { color: var(--invitation-muted, #98988f); opacity: 0.6; }
+        .wsh-input::placeholder { color: var(--invitation-muted-text); opacity: 0.6; }
 
         /* ── Tombol pilihan kehadiran ── */
         .wsh-attend-btn {
           width: 100%;
           padding: 10px 4px;
-          border: 1px solid rgba(0,0,0,0.12);
+          border: 1px solid var(--invitation-border);
           border-radius: 999px;
-          background: rgba(255,255,255,0.7);
-          color: var(--foreground, #1a1a1a);
+          background: color-mix(in srgb, var(--invitation-surface) 70%, transparent);
+          color: var(--foreground);
           font-family: var(--font-body, sans-serif);
           font-size: 11px;
           letter-spacing: 0.02em;
@@ -186,9 +186,9 @@ export default function WishesSection({ guestName }: Props) {
           white-space: nowrap;
         }
         .wsh-attend-btn.active {
-          background: var(--invitation-forest, #868a8a);
-          border-color: var(--invitation-forest, #868a8a);
-          color: #fff;
+          background: var(--invitation-forest);
+          border-color: var(--invitation-forest);
+          color: var(--invitation-cream);
         }
 
         /* ── Tombol kirim — pill forest, senada RSVPSection/EventSection ── */
@@ -201,8 +201,8 @@ export default function WishesSection({ guestName }: Props) {
           text-transform: uppercase;
           border: none;
           border-radius: 999px;
-          background: var(--invitation-forest, #868a8a);
-          color: #fff;
+          background: var(--invitation-forest);
+          color: var(--invitation-cream);
           cursor: pointer;
           display: flex;
           align-items: center;
@@ -220,8 +220,8 @@ export default function WishesSection({ guestName }: Props) {
         .wsh-card {
           border-radius: 18px;
           padding: 16px 18px 14px;
-          background: rgba(255,255,255,0.7);
-          border: 1px solid rgba(0,0,0,0.06);
+          background: color-mix(in srgb, var(--invitation-surface) 70%, transparent);
+          border: 1px solid var(--invitation-border);
         }
 
         .wsh-avatar {
@@ -229,7 +229,7 @@ export default function WishesSection({ guestName }: Props) {
           border-radius: 50%;
           display: flex; align-items: center; justify-content: center;
           flex-shrink: 0;
-          background: var(--invitation-forest, #868a8a);
+          background: var(--invitation-forest);
         }
 
         /* ── Daftar bisa discroll ── */
@@ -237,11 +237,11 @@ export default function WishesSection({ guestName }: Props) {
           max-height: 420px;
           overflow-y: auto;
           scrollbar-width: thin;
-          scrollbar-color: rgba(0,0,0,0.15) transparent;
+          scrollbar-color: color-mix(in srgb, var(--invitation-forest) 15%, transparent) transparent;
         }
         .wsh-list::-webkit-scrollbar { width: 4px; }
         .wsh-list::-webkit-scrollbar-track { background: transparent; }
-        .wsh-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 2px; }
+        .wsh-list::-webkit-scrollbar-thumb { background: var(--invitation-border); border-radius: 2px; }
 
         .dot-div {
           display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -255,7 +255,7 @@ export default function WishesSection({ guestName }: Props) {
         {/* ── Top separator ── */}
         <motion.div
           className="w-full h-px"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -275,7 +275,7 @@ export default function WishesSection({ guestName }: Props) {
             <h2
               className="italic"
               style={{
-                color: "var(--foreground, #1a1a1a)",
+                color: "var(--foreground)",
                 fontFamily: "var(--font-display, serif)",
                 fontSize: "clamp(2.2rem, 7vw, 3rem)",
                 lineHeight: 1.1,
@@ -288,7 +288,7 @@ export default function WishesSection({ guestName }: Props) {
             </div>
             <p
               style={{
-                color: "var(--invitation-muted, #98988f)",
+                color: "var(--invitation-muted-text)",
                 fontSize: "0.85rem",
                 lineHeight: 1.7,
                 maxWidth: 280,
@@ -309,26 +309,26 @@ export default function WishesSection({ guestName }: Props) {
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <div className="flex items-center gap-3 mb-5">
-              <div className="flex-1 h-px" style={{ background: "rgba(0,0,0,0.08)" }} />
+              <div className="flex-1 h-px" style={{ background: "color-mix(in srgb, var(--invitation-forest) 8%, transparent)" }} />
               <p className="text-kicker text-[9px] uppercase whitespace-nowrap">
                 {loading ? "memuat..." : `${wishes.length} ucapan`}
               </p>
-              <div className="flex-1 h-px" style={{ background: "rgba(0,0,0,0.08)" }} />
+              <div className="flex-1 h-px" style={{ background: "color-mix(in srgb, var(--invitation-forest) 8%, transparent)" }} />
             </div>
 
             {loading ? (
               <div className="flex justify-center py-8">
-                <Loader2 size={22} className="animate-spin" style={{ color: "var(--invitation-muted, #98988f)" }} />
+                <Loader2 size={22} className="animate-spin" style={{ color: "var(--invitation-muted-text)" }} />
               </div>
             ) : wishes.length === 0 ? (
               <div className="flex flex-col items-center gap-3 py-6 text-center">
-                <MessageSquareHeart size={28} strokeWidth={1.3} style={{ color: "var(--invitation-muted, #98988f)" }} />
+                <MessageSquareHeart size={28} strokeWidth={1.3} style={{ color: "var(--invitation-muted-text)" }} />
                 <p
                   style={{
                     fontFamily: "var(--font-display, serif)",
                     fontStyle: "italic",
                     fontSize: "1.15rem",
-                    color: "var(--invitation-muted, #98988f)",
+                    color: "var(--invitation-muted-text)",
                   }}
                 >
                   Belum ada ucapan.
@@ -348,7 +348,7 @@ export default function WishesSection({ guestName }: Props) {
                               fontFamily: "var(--font-body, sans-serif)",
                               fontWeight: 600,
                               fontSize: "0.85rem",
-                              color: "#fff",
+                              color: "var(--invitation-cream)",
                             }}
                           >
                             {wish.senderName.charAt(0).toUpperCase()}
@@ -360,7 +360,7 @@ export default function WishesSection({ guestName }: Props) {
                               fontFamily: "var(--font-body, sans-serif)",
                               fontWeight: 600,
                               fontSize: "0.85rem",
-                              color: "var(--foreground, #1a1a1a)",
+                              color: "var(--foreground)",
                               lineHeight: 1.2,
                             }}
                           >
@@ -370,7 +370,7 @@ export default function WishesSection({ guestName }: Props) {
                             style={{
                               fontFamily: "var(--font-body, sans-serif)",
                               fontSize: "10px",
-                              color: "var(--invitation-muted, #98988f)",
+                              color: "var(--invitation-muted-text)",
                               marginTop: 2,
                             }}
                           >
@@ -399,7 +399,7 @@ export default function WishesSection({ guestName }: Props) {
                         fontFamily: "var(--font-display, serif)",
                         fontStyle: "italic",
                         fontSize: "0.92rem",
-                        color: "var(--invitation-muted, #98988f)",
+                        color: "var(--invitation-muted-text)",
                         lineHeight: 1.6,
                       }}
                     >
@@ -421,13 +421,13 @@ export default function WishesSection({ guestName }: Props) {
           >
             {submitted ? (
               <div className="flex flex-col items-center gap-3 py-4 text-center">
-                <CheckCircle2 size={44} strokeWidth={1.4} color="var(--invitation-forest, #868a8a)" />
+                <CheckCircle2 size={44} strokeWidth={1.4} color="var(--invitation-forest)" />
                 <h3
                   className="italic"
                   style={{
                     fontFamily: "var(--font-display, serif)",
                     fontSize: "1.7rem",
-                    color: "var(--foreground, #1a1a1a)",
+                    color: "var(--foreground)",
                     marginBottom: 2,
                   }}
                 >
@@ -437,7 +437,7 @@ export default function WishesSection({ guestName }: Props) {
                   style={{
                     fontFamily: "var(--font-body, sans-serif)",
                     fontSize: "0.85rem",
-                    color: "var(--invitation-muted, #98988f)",
+                    color: "var(--invitation-muted-text)",
                     lineHeight: 1.6,
                   }}
                 >
@@ -454,7 +454,7 @@ export default function WishesSection({ guestName }: Props) {
                     letterSpacing: "0.08em",
                     background: "transparent",
                     border: "none",
-                    color: "var(--invitation-muted, #98988f)",
+                    color: "var(--invitation-muted-text)",
                     cursor: "pointer",
                     marginTop: 6,
                     textDecoration: "underline",
@@ -516,7 +516,7 @@ export default function WishesSection({ guestName }: Props) {
                     style={{
                       fontFamily: "var(--font-body, sans-serif)",
                       fontSize: "0.8rem",
-                      color: "#b96a6a",
+                      color: "var(--destructive)",
                     }}
                   >
                     {error}
@@ -536,7 +536,7 @@ export default function WishesSection({ guestName }: Props) {
         {/* ── Bottom separator ── */}
         <motion.div
           className="w-full h-px mt-16"
-          style={{ background: "rgba(0,0,0,0.06)" }}
+          style={{ background: "color-mix(in srgb, var(--invitation-forest) 6%, transparent)" }}
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
