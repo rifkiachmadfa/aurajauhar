@@ -225,7 +225,7 @@ export default function HeroSection({ guestName, data }: Props) {
               className="text-sm sm:text-base font-semibold tracking-wide text-invitation-cream mb-4"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
             >
-              {data.pengajian.name} · {data.pengajian.date}
+              {data.pengajian.name} · sabtu, {data.pengajian.date}
             </motion.p>
 
             <motion.p
