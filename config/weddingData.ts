@@ -60,7 +60,7 @@ const pengajian: EventDetail = {
   hijriDate: "24 Rajab 1448 H",
   time: "10.00 – 14.00 WIB",
   venue: "Jl. Sukamaju Gondangdia Residence 2 Blok N no.10",
-  address: "RT 05 RW 07, Cipadung Kulon, Panyileukan, Bandung.",
+  address: "RT 05 RW 07, Cipadung Kulon, Panyileukan, Bandung. 40614",
 };
 
 // ── Resepsi: jam & lokasi belum diberikan ──

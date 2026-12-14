@@ -165,8 +165,19 @@ export default function HeroSection({ guestName, data }: Props) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="absolute top-9 sm:top-10 inset-x-6 z-20 flex justify-center"
+            className="absolute top-9 sm:top-10 inset-x-6 z-20 flex flex-col items-center gap-3"
           >
+            <div
+              className="text-center italic leading-snug text-invitation-cream/90"
+              style={{
+                fontFamily: "var(--font-display, serif)",
+                fontSize: "clamp(0.95rem, 4vw, 1.1rem)",
+                textShadow: "0 2px 12px color-mix(in srgb, var(--invitation-forest-deep) 45%, transparent)",
+              }}
+            >
+              <p>Assalamualaikum warahmatullahi wabarakatuh</p>
+              <p>Bismillahirrahmanirrahim</p>
+            </div>
             <p
               className="text-[10px] tracking-[0.4em] uppercase text-invitation-cream/85 text-center break-words"
               style={{ fontFamily: "var(--font-body, sans-serif)" }}
